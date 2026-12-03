@@ -17,19 +17,22 @@ const {
 } = Astro.props;
 import HeroImage from "@/hero.png";
 import { ABOUT_ME, SITE_TITLE } from "@/consts";
+import { withBase } from "@/utils/withBase";
+
+const imageURL = new URL(withBase(image), Astro.url);
 ---
 
 <!-- Global Metadata -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<link rel="icon" type="image/svg+xml" href="https://emoji-route.deno.dev/svg/👩‍💻" />
+<link rel="icon" type="image/svg+xml" href={withBase("/favicon.svg")} />
 <meta name="generator" content={Astro.generator} />
-<link rel="sitemap" href="/sitemap-index.xml" />
+<link rel="sitemap" href={withBase("/sitemap-index.xml")} />
 
 <!-- Font preloads -->
 <link
   rel="preload"
-  href="/fonts/VCRosdNEUE.ttf"
+  href={withBase("/fonts/VCRosdNEUE.ttf")}
   as="font"
   type="font/ttf"
   crossorigin
@@ -48,14 +51,14 @@ import { ABOUT_ME, SITE_TITLE } from "@/consts";
 <meta property="og:url" content={Astro.url} />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
-<meta property="og:image" content={new URL(image, Astro.url)} />
+<meta property="og:image" content={imageURL} />
 
 <!-- Twitter -->
 <meta property="twitter:card" content="summary_large_image" />
 <meta property="twitter:url" content={Astro.url} />
 <meta property="twitter:title" content={title} />
 <meta property="twitter:description" content={description} />
-<meta property="twitter:image" content={new URL(image, Astro.url)} />
+<meta property="twitter:image" content={imageURL} />
 
 <!-- View Transitions  -->
 <ClientRouter />

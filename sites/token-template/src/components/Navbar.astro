@@ -1,12 +1,13 @@
 ---
 import { SITE_TITLE, NAV_LINKS as links } from "@/consts";
+import { withBase } from "@/utils/withBase";
 ---
 
 <nav class="w-full !z-[9999] py-5 px-4 bg-black/90 backdrop-blur-sm">
   <div
     class="w-full grid gap-4 md:px-5 place-items-center grid-cols-1 md:flex md:justify-between md:px-4"
   >
-    <a href="/">
+    <a href={withBase("/")}>
       <div
         id="logo"
         class="pt-2 pb-1 !grid !place-items-center select-none leading-none hover:bg-black bg-white scale-110 hover:text-white text-black px-4 transition-all ease-in-out"
@@ -19,7 +20,7 @@ import { SITE_TITLE, NAV_LINKS as links } from "@/consts";
       {
         links.map((link) => {
           const href =
-            link.href ?? link.title.toLowerCase().replaceAll(" ", "-");
+            link.href ?? `/${link.title.toLowerCase().replaceAll(" ", "-")}`;
           const pathname = Astro.url.pathname.replace(
             import.meta.env.BASE_URL,
             "",
@@ -32,7 +33,7 @@ import { SITE_TITLE, NAV_LINKS as links } from "@/consts";
               <a
                 class:list={[{ "bg-white text-black": isActive }]}
                 class="hover:bg-white hover:text-black transition-all ease-in-out px-2 max-w-fit"
-                href={`/${href}`}
+                href={withBase(href)}
               >
                 <div>{link.title}</div>
               </a>

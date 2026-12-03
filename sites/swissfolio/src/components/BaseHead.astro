@@ -1,5 +1,8 @@
 ---
 import "../styles/global.css";
+import { withBase } from "../utils/withBase";
+
+const favicon = (file: string) => withBase(`/favicons/${file}`);
 ---
 
 <meta charset="UTF-8" />
@@ -15,18 +18,12 @@ import "../styles/global.css";
 <meta name="author" content="Your Name or Company Name" />
 
 <!-- Favicons -->
-<link rel="icon" href="/favicon.ico" sizes="any" />
-<link rel="icon" href="/icon.svg" type="image/svg+xml" />
-<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-<link rel="manifest" href="/manifest.webmanifest" />
-
-<!-- Favicon for IE -->
-<link rel="shortcut icon" href="/favicon.ico" type="image/x-icon" />
+<link rel="icon" href={favicon("favicon.ico")} sizes="any" />
+<link rel="manifest" href={favicon("site.webmanifest")} />
 
 <!-- Favicons for different sizes -->
-<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
-<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+<link rel="icon" type="image/png" sizes="16x16" href={favicon("favicon-16x16.png")} />
+<link rel="icon" type="image/png" sizes="32x32" href={favicon("favicon-32x32.png")} />
 
 <!-- Open Graph / Facebook -->
 <meta property="og:type" content="website" />
@@ -62,7 +59,7 @@ import "../styles/global.css";
 <meta name="googlebot" content="index, follow" />
 
 <!-- Apple Touch Icon (already included in favicons, but keeping for backwards compatibility) -->
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+<link rel="apple-touch-icon" sizes="180x180" href={favicon("apple-touch-icon.png")} />
 
 <!-- Theme Color for Mobile Browsers -->
 <meta name="theme-color" content="#0000ff" />

@@ -2,6 +2,7 @@
 import type { CollectionEntry } from "astro:content";
 import FormattedDate from "@/components/Date.astro";
 import Layout from "@/layouts/Layout.astro";
+import { withBase } from "@/utils/withBase";
 
 type Props = CollectionEntry<"blog">["data"];
 
@@ -13,7 +14,7 @@ const { title, pubDate, updatedDate, heroImage } = Astro.props;
     <div class="w-full grid place-items-center my-10 px-10 overflow-x-hidden">
       {
         heroImage && (
-          <img src={heroImage} alt="hero-image" class="rounded-2xl" />
+          <img src={withBase(heroImage)} alt="hero-image" class="rounded-2xl" />
         )
       }
     </div>
