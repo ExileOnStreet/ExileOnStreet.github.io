@@ -4,6 +4,7 @@ dist/
 .theme-sources/
 .theme-build/
 site/
+package_alalyze.html
 
 # Dependencies
 node_modules/
