@@ -4,10 +4,11 @@ import { defineConfig, fontProviders } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 
 import sitemap from '@astrojs/sitemap';
+import { base, sharedVite, site } from '../../profile/astro-shared.mjs';
 
 // https://astro.build/config
 export default defineConfig({
-  base: "/grunge",
+  base: base("grunge"),
   fonts: [
     {
       provider: fontProviders.fontsource(),
@@ -23,9 +24,10 @@ export default defineConfig({
       weights: [400, 500, 600, 700, 800],
     }],
   vite: {
+    ...sharedVite,
     plugins: [tailwindcss()]
   },
 
   integrations: [sitemap()],
-  site: "https://exileonstreet.github.io"
+  site
 });

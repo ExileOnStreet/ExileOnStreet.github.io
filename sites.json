@@ -1,0 +1,44 @@
+[
+  {
+    "id": "entropic",
+    "dir": "sites/entropic",
+    "mount": "",
+    "label": "Entropic",
+    "packageManager": "pnpm"
+  },
+  {
+    "id": "design-photography-portfolio",
+    "dir": "sites/design-photography-portfolio",
+    "mount": "design-photography-portfolio",
+    "label": "Design / Photography Portfolio",
+    "packageManager": "npm"
+  },
+  {
+    "id": "grunge",
+    "dir": "sites/grunge",
+    "mount": "grunge",
+    "label": "Grunge",
+    "packageManager": "npm"
+  },
+  {
+    "id": "self-esteem",
+    "dir": "sites/self-esteem",
+    "mount": "self-esteem",
+    "label": "Self Esteem",
+    "packageManager": "npm"
+  },
+  {
+    "id": "token-template",
+    "dir": "sites/token-template",
+    "mount": "token-template",
+    "label": "Token Template",
+    "packageManager": "npm"
+  },
+  {
+    "id": "swissfolio",
+    "dir": "sites/swissfolio",
+    "mount": "swissfolio",
+    "label": "Swissfolio",
+    "packageManager": "npm"
+  }
+]

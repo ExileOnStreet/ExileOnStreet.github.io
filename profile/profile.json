@@ -1,0 +1,16 @@
+{
+  "name": "Exile On Street",
+  "handle": "ExileOnStreet",
+  "tagline": "",
+  "bio": "",
+  "email": "",
+  "siteUrl": "https://exileonstreet.github.io",
+  "lang": "en",
+  "socials": [
+    {
+      "id": "github",
+      "label": "GitHub",
+      "url": "https://github.com/ExileOnStreet"
+    }
+  ]
+}

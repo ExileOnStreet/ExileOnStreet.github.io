@@ -1,0 +1,14 @@
+{
+  "name": "exileonstreet-github-io",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build-all.mjs",
+    "dev:entropic": "pnpm --dir sites/entropic dev",
+    "dev:design-photography-portfolio": "npm --prefix sites/design-photography-portfolio run dev",
+    "dev:grunge": "npm --prefix sites/grunge run dev",
+    "dev:self-esteem": "npm --prefix sites/self-esteem run dev",
+    "dev:token-template": "npm --prefix sites/token-template run dev",
+    "dev:swissfolio": "npm --prefix sites/swissfolio run dev"
+  }
+}

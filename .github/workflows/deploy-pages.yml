@@ -26,8 +26,8 @@ jobs:
           node-version: 24
       - name: Enable pnpm
         run: corepack enable
-      - name: Build all template sites
-        run: node .github/scripts/build-pages.mjs
+      - name: Build all sites
+        run: node scripts/build-all.mjs
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site

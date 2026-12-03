@@ -14,11 +14,12 @@ import webmanifest from "astro-webmanifest";
 import vtbot from 'astro-vtbot';
 
 import alpinejs from "@astrojs/alpinejs";
+import { base, sharedVite, site } from "../../profile/astro-shared.mjs";
 
 // https://astro.build/config
 export default defineConfig({
-  site: siteConfig.site,
-  base: "/design-photography-portfolio",
+  site,
+  base: base("design-photography-portfolio"),
   devToolbar: {
     enabled: false
   },
@@ -30,6 +31,7 @@ export default defineConfig({
     },
   },
   vite: {
+    ...sharedVite,
     optimizeDeps: {
             exclude: ["@resvg/resvg-js"],
         },
@@ -56,6 +58,7 @@ export default defineConfig({
       },
     },
     server: {
+      ...sharedVite.server,
       watch: {
         ignored: [
           '**/.git/**',

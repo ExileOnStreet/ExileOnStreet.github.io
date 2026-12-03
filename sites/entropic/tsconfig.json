@@ -4,7 +4,9 @@
     "ignoreDeprecations": "6.0",
     "baseUrl": ".",
     "paths": {
-      "@/*": ["src/*"]
+      "@/*": ["src/*"],
+      "@profile": ["../../profile/profile.json"],
+      "@sites": ["../../sites.json"]
     }
   }
 }
