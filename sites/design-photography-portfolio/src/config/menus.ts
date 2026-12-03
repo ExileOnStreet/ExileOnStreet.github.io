@@ -1,13 +1,14 @@
 import { siteConfig } from '@/site.config'
+import { stripBase, withBase } from '@/utils/withBase'
 export const getMenus = (textMap, locale) => {
   const target = locale === 'zh' ? '' : `/${locale}`;
   const hasAnimate = locale === 'en';
-  const getHref = (str) => `${target}${str}`;
-  const checkActive = (restr) => (path) => (new RegExp(`^${target}${restr}`)).test(path)
+  const getHref = (str) => withBase(`${target}${str}`);
+  const checkActive = (restr) => (path) => (new RegExp(`^${target}${restr}`)).test(stripBase(path))
   return [{
     label: textMap['all'],
     href: getHref('/'),
-    isActive: (path) => ['/', ''].map(getHref).includes(path),
+    isActive: (path) => ['/', ''].map((str) => `${target}${str}`).includes(stripBase(path)),
     hasAnimate,
     // icon: 'icon-[fa-solid--home]',
   }, {

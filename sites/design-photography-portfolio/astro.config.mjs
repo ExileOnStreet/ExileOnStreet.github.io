@@ -96,7 +96,7 @@ export default defineConfig({
           type: "image/png"
         }
       ],
-      start_url: '/',
+      start_url: `${base("design-photography-portfolio")}/`,
       theme_color: '#fdfaf6',
       background_color: '#fdfaf6',
       display: 'standalone',
