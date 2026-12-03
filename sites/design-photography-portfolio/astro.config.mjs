@@ -75,7 +75,7 @@ export default defineConfig({
     vtbot(),
     webmanifest({
       name: siteConfig.title,
-      short_name: "HDUD",
+      short_name: siteConfig.title,
       description: siteConfig.description,
       lang: siteConfig.lang,
       icon: "public/favicon/favicon.svg",

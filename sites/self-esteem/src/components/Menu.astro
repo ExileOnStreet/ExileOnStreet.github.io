@@ -1,4 +1,6 @@
 ---
+import { profile } from '../site';
+
 interface MenuItem {
   label: string;
   href: string;
@@ -20,7 +22,7 @@ const {
     { label: 'Blog', href: '/blog' },
     { label: 'Contact', href: '/contact' },
   ],
-  mention = '@MagazineDope',
+  mention = `@${profile.handle}`,
   mentionHref = '/',
   subscribeLabel = 'Subscribe',
   subscribeHref = '/contact',

@@ -1,8 +1,9 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE_NAME } from '../site';
 ---
 
-<BaseLayout title="Lost — Self Esteem" description="The page you were looking for isn't here.">
+<BaseLayout title={`Lost — ${SITE_NAME}`} description="The page you were looking for isn't here.">
   <div class="not-found">
     <div class="not-found__code">404</div>
     <div class="not-found__title">This page got quiet.</div>

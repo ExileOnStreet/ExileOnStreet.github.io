@@ -11,7 +11,7 @@ export default {
   },
   footer: {
     cr: '全著作権所有。',
-    icp: '滬ICP備2022020686号',
+    icp: '',
   },
   menus: {
     all: 'すべて',

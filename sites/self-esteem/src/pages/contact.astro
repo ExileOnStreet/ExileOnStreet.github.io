@@ -1,5 +1,6 @@
 ---
 import PageLayout from '../layouts/PageLayout.astro';
+import { profile } from '../site';
 ---
 
 <PageLayout
@@ -7,27 +8,31 @@ import PageLayout from '../layouts/PageLayout.astro';
   eyebrow="Say hello"
   description="Letters, pitches, and corrections all welcome. We read everything."
 >
-  <div class="prose">
-    <p>
-      Email us at <a href="mailto:hello@example.com">hello@example.com</a>, or use the form below.
-      Replace the form action with your own endpoint (Formspree, Netlify Forms, etc.) before
-      deploying.
-    </p>
-  </div>
+  {
+    profile.email && (
+      <>
+        <div class="prose">
+          <p>
+            Email us at <a href={`mailto:${profile.email}`}>{profile.email}</a>, or use the form below.
+          </p>
+        </div>
 
-  <form class="contact-form" action="mailto:hello@example.com" method="post" enctype="text/plain">
-    <label>
-      Name
-      <input type="text" name="name" required />
-    </label>
-    <label>
-      Email
-      <input type="email" name="email" required />
-    </label>
-    <label>
-      Message
-      <textarea name="message" required></textarea>
-    </label>
-    <button type="submit">Send</button>
-  </form>
+        <form class="contact-form" action={`mailto:${profile.email}`} method="post" enctype="text/plain">
+          <label>
+            Name
+            <input type="text" name="name" required />
+          </label>
+          <label>
+            Email
+            <input type="email" name="email" required />
+          </label>
+          <label>
+            Message
+            <textarea name="message" required></textarea>
+          </label>
+          <button type="submit">Send</button>
+        </form>
+      </>
+    )
+  }
 </PageLayout>

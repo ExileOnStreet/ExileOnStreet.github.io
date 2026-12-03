@@ -11,7 +11,7 @@ export default {
   },
   footer: {
     cr: '保留所有权利。',
-    icp: '沪ICP备2022020686号',
+    icp: '',
   },
   menus: {
     all: '全部',
