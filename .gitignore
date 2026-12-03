@@ -31,6 +31,7 @@ pnpm-debug.log*
 .gitignore
 
 # Other editor/IDE settings
+.cursor/
 .idea/
 *.iml
 

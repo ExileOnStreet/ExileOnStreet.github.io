@@ -116,7 +116,7 @@ redacted philes, leaving the worktree untouched.
 
 Enable hooks in a fresh clone:
 
-    git config core.hooksPath scripts/hooks
+    git config core.hooksPath sites/entropic/scripts/hooks
 
 
 Commands
