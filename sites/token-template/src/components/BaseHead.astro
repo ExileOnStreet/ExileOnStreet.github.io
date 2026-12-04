@@ -18,6 +18,7 @@ const {
 import HeroImage from "@/hero.png";
 import { ABOUT_ME, SITE_TITLE } from "@/consts";
 import { withBase } from "@/utils/withBase";
+import vcrFont from "@/assets/fonts/VCRosdNEUE.ttf?url";
 
 const imageURL = new URL(withBase(image), Astro.url);
 ---
@@ -32,7 +33,7 @@ const imageURL = new URL(withBase(image), Astro.url);
 <!-- Font preloads -->
 <link
   rel="preload"
-  href={withBase("/fonts/VCRosdNEUE.ttf")}
+  href={vcrFont}
   as="font"
   type="font/ttf"
   crossorigin
