@@ -1,0 +1,85 @@
+---
+// Adapted from @hdud/common@1.1.0 layouts/BaseLayout.astro (ISC License, © pysunday).
+import BrakePad from 'astro-vtbot/components/BrakePad.astro';
+import { ClientRouter } from 'astro:transitions';
+import { SEO } from 'astro-seo';
+import CursorCircle from '@hdud/common/components/CursorCircle.astro';
+import { withBase } from '@/utils/withBase';
+import '@/styles/global.css'
+
+const {
+	title,
+	description,
+	author,
+	email,
+	local = 'zh',
+	ogType = 'website',
+	ogArticle = {},
+	ogImage,
+	hasCursor = true,
+	shortTitle,
+	class: className,
+} = Astro.props;
+const seoConfig = {
+  title,
+  titleTemplate: `%s${shortTitle ? ' - ' + shortTitle : ''}`,
+  titleDefault: shortTitle,
+  description,
+  charset: "UTF-8",
+  openGraph: {
+    basic: {
+      title,
+      type: ogType,
+      image: ogImage,
+    },
+    article: ogType === 'article' ? ogArticle : undefined,
+  },
+  extend: {
+    link: [
+      { rel: "icon", type: "image/png", sizes: "16x16", href: withBase("/favicon/favicon-16x16.png") },
+      { rel: "icon", type: "image/png", sizes: "32x32", href: withBase("/favicon/favicon-32x32.png") },
+      { rel: "icon", type: "image/png", sizes: "192x192", href: withBase("/favicon/favicon-192x192.png") },
+      { rel: "icon", type: "image/png", sizes: "512x512", href: withBase("/favicon/favicon-512x512.png") },
+      { rel: "icon", type: "image/svg+xml", href: withBase("/favicon/favicon.svg") },
+      { rel: "apple-touch-icon", type: "image/png", sizes: "180x180", href: withBase("/favicon/favicon-180x180.png") },
+      { rel: "sitemap", href: withBase("/sitemap-index.xml") },
+    ],
+    meta: [
+      { name: "viewport", content: "width=device-width, initial-scale=1" },
+      { name: "msapplication-TileColor", content: "#333333" },
+      { name: "theme-color", content: "#fdfaf6" },
+      author && { name: "author", content: author },
+      email && { name: "email", content: email },
+    ].filter(it => it),
+  }
+}
+---
+<!doctype html>
+<html
+  lang={local}
+  transition:name="root"
+  transition:animate="none"
+>
+	<head>
+    <script>
+      import cowsay_random from '@hdud/common/libs/cowsay';
+      window.cowsay_random = cowsay_random;
+    </script>
+    <SEO {...seoConfig} />
+		<ClientRouter />
+	</head>
+	<body class:list={["break-all bg-[initial]", className]}>
+    {hasCursor && <CursorCircle />}
+		<slot />
+		<BrakePad duration={2000} />
+    <div class={import.meta.env.MODE === 'development' ? 'fixed top-0 left-0 text-[red] z-999' : 'sr-only'}>
+      <div id="bp-default" class="block sm:hidden">default</div>
+      <div id="bp-sm" class="hidden sm:block md:hidden">sm</div>
+      <div id="bp-md" class="hidden md:block lg:hidden">md</div>
+      <div id="bp-lg" class="hidden lg:block xl:hidden">lg</div>
+      <div id="bp-xl" class="hidden xl:block 2xl:hidden">xl</div>
+      <div id="bp-2xl" class="hidden 2xl:block">2xl</div>
+    </div>
+		<script defer src="https://cdn.jsdelivr.net/npm/@alpinejs/collapse@3.x.x/dist/cdn.min.js"></script>
+	</body>
+</html>

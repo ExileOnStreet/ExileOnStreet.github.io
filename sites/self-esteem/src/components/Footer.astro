@@ -1,0 +1,21 @@
+---
+import { BRAND, SITE_NAME } from '../site';
+import { withBase } from '../utils/withBase';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div class="site-footer__brand">{BRAND.first} <span>{BRAND.rest}</span></div>
+    <nav class="site-footer__nav" aria-label="Footer">
+      <a href={withBase('/')}>Home</a>
+      <a href={withBase('/blog')}>Blog</a>
+      <a href={withBase('/work')}>Work</a>
+      <a href={withBase('/studio')}>Studio</a>
+      <a href={withBase('/contact')}>Contact</a>
+      <a href={withBase('/rss.xml')}>RSS</a>
+    </nav>
+    <div class="site-footer__meta">© {year} {SITE_NAME}.</div>
+  </div>
+</footer>

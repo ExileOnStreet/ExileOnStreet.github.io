@@ -1,0 +1,58 @@
+---
+import "../styles/global.css";
+import profile from "@profile";
+import { withBase } from "../utils/withBase";
+
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const description = profile.tagline;
+const favicon = (file: string) => withBase(`/favicons/${file}`);
+---
+
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<!-- Basic Meta Tags -->
+<title>{profile.name}</title>
+{description && <meta name="description" content={description} />}
+<meta name="author" content={profile.name} />
+
+<!-- Favicons -->
+<link rel="icon" href={favicon("favicon.ico")} sizes="any" />
+<link rel="manifest" href={favicon("site.webmanifest")} />
+
+<!-- Favicons for different sizes -->
+<link rel="icon" type="image/png" sizes="16x16" href={favicon("favicon-16x16.png")} />
+<link rel="icon" type="image/png" sizes="32x32" href={favicon("favicon-32x32.png")} />
+
+<!-- Open Graph / Facebook -->
+<meta property="og:type" content="website" />
+<meta property="og:url" content={canonicalURL} />
+<meta property="og:title" content={profile.name} />
+{description && <meta property="og:description" content={description} />}
+
+<!-- Twitter -->
+<meta property="twitter:card" content="summary" />
+<meta property="twitter:url" content={canonicalURL} />
+<meta property="twitter:title" content={profile.name} />
+{description && <meta property="twitter:description" content={description} />}
+
+<!-- Canonical URL -->
+<link rel="canonical" href={canonicalURL} />
+
+<!-- Additional SEO -->
+<meta name="robots" content="index, follow" />
+<meta name="googlebot" content="index, follow" />
+
+<!-- Apple Touch Icon (already included in favicons, but keeping for backwards compatibility) -->
+<link rel="apple-touch-icon" sizes="180x180" href={favicon("apple-touch-icon.png")} />
+
+<!-- Theme Color for Mobile Browsers -->
+<meta name="theme-color" content="#0000ff" />
+
+<!-- For IE -->
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+ <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" /> 
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap" rel="stylesheet">
