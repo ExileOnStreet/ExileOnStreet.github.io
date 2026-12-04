@@ -1,4 +1,5 @@
 // @ts-check
+import fs from "node:fs";
 import { visualizer } from "rollup-plugin-visualizer";
 import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
@@ -42,10 +43,7 @@ export default defineConfig({
         }
       }),
       tailwindcss(),
-      visualizer({
-        emitFile: true,
-        filename: "package_alalyze.html",
-      }),
+      ...(process.env.ANALYZE ? [visualizer({ filename: "package_alalyze.html" })] : []),
       rawFonts([".ttf", ".woff"]),
     ],
     build: {
@@ -102,12 +100,6 @@ export default defineConfig({
       display: 'standalone',
     }), alpinejs()
   ],
-  redirects: {
-    "/blog": "/blog/home",
-    "/blog/index": "/blog/home",
-    "/blog/tags": "/blog/tags/Python",
-    "/blog/posts": "/blog/posts/1"
-  },
   markdown: {
     // 阅读时间
     remarkPlugins: [remarkReadingTime],
