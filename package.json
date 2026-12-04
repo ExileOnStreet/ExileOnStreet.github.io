@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "build": "node scripts/build-all.mjs",
+    "dev": "node scripts/dev-all.mjs",
     "dev:entropic": "pnpm --dir sites/entropic dev",
     "dev:design-photography-portfolio": "npm --prefix sites/design-photography-portfolio run dev",
     "dev:grunge": "npm --prefix sites/grunge run dev",
