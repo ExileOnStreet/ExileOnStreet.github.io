@@ -28,10 +28,18 @@ live under their own subpath.
 Requires Node 24, plus pnpm (Entropic) and npm (the other sites).
 
 ```sh
+npm run dev                             # every site behind one proxy at http://localhost:4321/
+node scripts/dev-all.mjs entropic grunge  # only the listed site ids
+npm run dev:entropic                    # one site on its own (see package.json)
 node scripts/build-all.mjs              # build every site into site/
 node scripts/build-all.mjs grunge       # build only the listed site ids
-npm run dev:entropic                    # dev server for one site (see package.json)
 ```
+
+`npm run dev` needs each site's dependencies installed (`pnpm install` in `sites/entropic`,
+`npm ci` in the others; `npm run build` does this). It runs each site's dev server on its own port
+and routes `http://localhost:4321/<mount>/` to it, so links between sites work as in production.
+The proxy remembers the site of the last page loaded, so with tabs open on two different sites,
+reload the tab you switch to.
 
 Inside a site, links to its own pages must include the base path. The templates use a
 `withBase()` helper in `src/utils/withBase.ts` for this.
