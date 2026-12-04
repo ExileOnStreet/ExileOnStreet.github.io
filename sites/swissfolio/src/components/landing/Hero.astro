@@ -1,3 +1,11 @@
+---
+import profile from "@profile";
+
+const links = [
+  ...profile.socials.map((social) => ({ label: social.label, href: social.url })),
+  ...(profile.email ? [{ label: "Email", href: `mailto:${profile.email}` }] : []),
+];
+---
 <!------
   /------------------
 // Big SVG hero Name
@@ -42,32 +50,11 @@
         </div>
         <div>
           <ul class="lg:items-center flex justify-between w-full gap-3 relative text-xs">
-            <li>
-              <a
-                href="https://github.com/michael-andreuzza"
-                class="hover:text-secondary/80 text-secondary"
-                >GitHub</a
-              >
-            </li><li>
-              <a
-                href="https://dribbble.com/MichaelAndreuzza"
-                class="hover:text-secondary/80 text-secondary"
-                >Dribbble</svg
-                ></a
-              >
-            </li><li>
-              <a
-                href="https://x.com/Mike_Andreuzza"
-                class="hover:text-secondary/80 text-secondary"
-                >X</a
-              >
-            </li><li>
-              <a
-                href="#_"
-                class="hover:text-secondary/80 text-secondary"
-                >Email</a
-              >
-            </li>
+            {links.map((link) => (
+              <li>
+                <a href={link.href} class="hover:text-secondary/80 text-secondary">{link.label}</a>
+              </li>
+            ))}
           </ul>
         </div>
       </div>

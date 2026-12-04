@@ -11,7 +11,7 @@ export default {
   },
   footer: {
     cr: 'All rights reserved.',
-    icp: 'ICP No. 2022020686 (Shanghai)',
+    icp: '',
   },
   menus: {
     all: 'All',

@@ -1,5 +1,5 @@
 ---
-import Analytics from "@vercel/analytics/astro";
+import profile from "@profile";
 import stylesheetUrl from "../../styles/global.css?url";
 import { appearanceConfig, effectsConfig, siteConfig, textmodeConfig } from "../../config";
 import { appearanceCssVariables } from "../../modules/textmode/core/css-vars";
@@ -26,7 +26,7 @@ const particlesEnabled = effectsConfig.particles.enable;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={profile.lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -62,7 +62,6 @@ const particlesEnabled = effectsConfig.particles.enable;
   </head>
   <body data-mobile-fit-breakpoint={mobileFitBreakpoint} data-particles-enabled={particlesEnabled}>
     <slot />
-    <Analytics />
     <script>
       import { installTextmodeBootstrap } from "../../modules/textmode/bootstrap/install";
 

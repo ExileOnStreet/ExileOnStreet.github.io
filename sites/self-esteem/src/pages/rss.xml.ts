@@ -1,6 +1,7 @@
 import rss from '@astrojs/rss';
 import { getCollection } from 'astro:content';
 import type { APIContext } from 'astro';
+import { SITE_NAME, profile } from '../site';
 
 export async function GET(context: APIContext) {
   const posts = (await getCollection('posts', ({ data }) => !data.draft)).sort(
@@ -8,9 +9,9 @@ export async function GET(context: APIContext) {
   );
 
   return rss({
-    title: 'Self Esteem',
+    title: SITE_NAME,
     description: 'A magazine on attention, motivation, and the inner life.',
-    site: context.site ?? 'https://example.com',
+    site: context.site ?? profile.siteUrl,
     items: posts.map((post) => ({
       title: post.data.title,
       pubDate: post.data.date,

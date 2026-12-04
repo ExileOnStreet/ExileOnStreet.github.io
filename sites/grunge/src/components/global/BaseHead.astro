@@ -4,12 +4,12 @@ import { Font } from "astro:assets";
 
 // components
 import Seo, { type Props as SEOProps } from "../../components/global/Seo.astro";
+import profile from "@profile";
 
 // Site-wide defaults (edit these once for your whole site) 
-const SITE_NAME    = "Portfolio";
-const TITLE_TMPL   = "%s | Portfolio";
+const SITE_NAME    = profile.name;
+const TITLE_TMPL   = `%s | ${profile.name}`;
 const DEFAULT_OG   = "/og-image.png";   // place in /public/images/
-const TWITTER_SITE = "@handle";
 const THEME_COLOR  = "#111111";
 const LOCALE       = "en_US";
 
@@ -27,7 +27,7 @@ const {
   titleTemplate  = TITLE_TMPL,
   siteName       = SITE_NAME,
   ogImage        = DEFAULT_OG,
-  twitterSite    = TWITTER_SITE,
+  twitterSite,
   themeColor     = THEME_COLOR,
   locale         = LOCALE,
   // Pass all remaining SEO props through unchanged

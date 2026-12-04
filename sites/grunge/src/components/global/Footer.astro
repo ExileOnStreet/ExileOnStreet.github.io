@@ -4,14 +4,11 @@ import Container from "../elements/Container.astro";
 import Heading from "../elements/Heading.astro";
 import Text from "../elements/Text.astro";
 import Link from "../elements/Link.astro";
+import profile from "@profile";
 
 // links
-const socials = [
-    { title: "Linkedin", href: "https://linkedin.com" },
-    { title: "Instagram", href: "https://instagram.com" },
-    { title: "Twiter", href: "https://twitter.com" },
-    { title: "Github", href: "https://github.com" }
-];
+const socials = profile.socials.map((social) => ({ title: social.label, href: social.url }));
+const year = new Date().getFullYear();
 
 const navigation = [
     { title: "Home", href: "/" },
@@ -45,7 +42,7 @@ const navigation = [
         </div>
     </div>
     <div class="flex flex-col text-center">
-        <Text variant={'sm'} class="text-base-900">Peter Jones © 2025 All Rights Reserved</Text>
+        <Text variant={'sm'} class="text-base-900">{profile.name} © {year} All Rights Reserved</Text>
         <Text variant={'sm'} class="text-base-900">Built with <Link variant={'inline'} href="https://astro.build">Astro</Link> by <Link variant={'inline'} href="https://jessgaspar.dev">Jess Gaspar</Link></Text>
     </div>
 </Container>

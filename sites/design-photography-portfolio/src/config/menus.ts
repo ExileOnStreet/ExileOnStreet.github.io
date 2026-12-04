@@ -22,11 +22,11 @@ export const getMenus = (textMap, locale) => {
     isActive: checkActive("\/about\/?$"),
     hasAnimate,
     // icon: 'icon-[cib--about-me]',
-  }, {
+  }, ...(siteConfig.email ? [{
     label: textMap['contact'],
     href: `mailto:${siteConfig.email}`,
     isActive: (path) => false,
     hasAnimate,
     // icon: 'icon-[mdi--contact-mail]',
-  }];
+  }] : [])];
 }

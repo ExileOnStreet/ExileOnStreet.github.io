@@ -11,7 +11,7 @@ export default {
   },
   footer: {
     cr: '保留所有權利。',
-    icp: '滬ICP備2022020686號',
+    icp: '',
   },
   menus: {
     all: '全部',

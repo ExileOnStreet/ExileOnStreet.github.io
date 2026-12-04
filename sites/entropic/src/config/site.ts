@@ -1,3 +1,6 @@
+import profile from "@profile";
+import sites from "@sites";
+
 export type HomeItem = {
   label: string;
   href?: string;
@@ -24,8 +27,10 @@ export type SiteConfig = {
   homeSections: HomeSection[];
 };
 
+const obfuscateEmail = (email: string) => email.replace("@", " -at- ").replaceAll(".", " -dot- ");
+
 export const siteConfig: SiteConfig = {
-  name: "Exile On Street",
+  name: profile.name,
   description: "A collection of visual experiments and portfolio templates.",
   homeAsciiArt: `▓█████  ███▄    █ ▄▄▄█████▓ ██▀███   ▒█████   ██▓███   ██▓ ▄████▄
 ▓█   ▀  ██ ▀█   █ ▓  ██▒ ▓▒▓██ ▒ ██▒▒██▒  ██▒▓██░  ██▒▓██▒▒██▀ ▀█
@@ -40,28 +45,11 @@ export const siteConfig: SiteConfig = {
   homeSections: [
     {
       title: "TL;DR",
-      items: [
-        {
-          label: "Cybersecurity enthusiast. Idealist. Purist."
-        },
-        {
-          label: "Researcher @RaptX",
-          linkLabel: "@RaptX",
-          href: "https://raptx.org/",
-          external: true
-        },
-        { label: "My CVEs", href: "/cves/" }
-      ]
+      items: [...(profile.tagline ? [{ label: profile.tagline }] : []), { label: "My CVEs", href: "/cves/" }]
     },
     {
       title: "Philes",
-      items: [
-        { label: "Design / Photography Portfolio", href: "/design-photography-portfolio/" },
-        { label: "Grunge", href: "/grunge/" },
-        { label: "Self Esteem", href: "/self-esteem/" },
-        { label: "Token Template", href: "/token-template/" },
-        { label: "Swissfolio", href: "/swissfolio/" }
-      ]
+      items: sites.filter((entry) => entry.mount).map((entry) => ({ label: entry.label, href: `/${entry.mount}/` }))
     },
     {
       title: "Research",
@@ -75,29 +63,13 @@ export const siteConfig: SiteConfig = {
     {
       title: "Contact",
       items: [
-        { label: "root -at- cubeyond -dot- net" },
-        {
-          label: "PGP Encryption Key",
-          href: "/key.asc"
-        },
-        {
-          label: "github@plt",
-          href: "https://github.com/CuB3y0nd/",
+        ...(profile.email ? [{ label: obfuscateEmail(profile.email) }] : []),
+        ...profile.socials.map((social) => ({
+          label: `${social.id}@plt`,
+          href: social.url,
           external: true,
           prefix: "~ call"
-        },
-        {
-          label: "memos@plt",
-          href: "https://memos.cubeyond.net/",
-          external: true,
-          prefix: "~ call"
-        },
-        {
-          label: "kofi@plt",
-          href: "https://ko-fi.com/cub3y0nd",
-          external: true,
-          prefix: "~ call"
-        }
+        }))
       ]
     }
   ]

@@ -1,4 +1,6 @@
 ---
+import { SITE_NAME, profile } from '../site';
+
 interface Props {
   title?: string;
   description?: string;
@@ -6,7 +8,7 @@ interface Props {
 }
 
 const {
-  title = 'Self Esteem — A Modern Magazine',
+  title = `${SITE_NAME} — A Modern Magazine`,
   description = 'A modern magazine-style blog template built with Astro.',
   image,
 } = Astro.props;
@@ -16,7 +18,7 @@ const ogImage = image ? new URL(image, Astro.site ?? Astro.url).toString() : und
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={profile.lang}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -24,7 +26,7 @@ const ogImage = image ? new URL(image, Astro.site ?? Astro.url).toString() : und
     <meta name="generator" content={Astro.generator} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="canonical" href={canonical} />
-    <link rel="alternate" type="application/rss+xml" title="Self Esteem" href="/rss.xml" />
+    <link rel="alternate" type="application/rss+xml" title={SITE_NAME} href="/rss.xml" />
     <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
 
     <meta property="og:type" content="website" />

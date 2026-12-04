@@ -1,10 +1,12 @@
 ---
+import { BRAND, SITE_NAME } from '../site';
+
 const year = new Date().getFullYear();
 ---
 
 <footer class="site-footer">
   <div class="site-footer__inner">
-    <div class="site-footer__brand">Self <span>Esteem</span></div>
+    <div class="site-footer__brand">{BRAND.first} <span>{BRAND.rest}</span></div>
     <nav class="site-footer__nav" aria-label="Footer">
       <a href="/">Home</a>
       <a href="/blog">Blog</a>
@@ -13,6 +15,6 @@ const year = new Date().getFullYear();
       <a href="/contact">Contact</a>
       <a href="/rss.xml">RSS</a>
     </nav>
-    <div class="site-footer__meta">© {year} Self Esteem. A magazine template.</div>
+    <div class="site-footer__meta">© {year} {SITE_NAME}.</div>
   </div>
 </footer>

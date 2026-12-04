@@ -1,5 +1,4 @@
 ---
-import Giscus from '@/components/common/Giscus.astro';
 import Layout from '@/layouts/PageLayout.astro';
 import { getEntry, render } from "astro:content";
 
@@ -26,7 +25,6 @@ const { Content } = await render(about);
 <Layout {...mates}>
   <div class="prose prose-tao dark:prose-invert mx-auto w-[90%] md:w-[80%] xl:w-[70%] pt-20">
     <Content />
-    <Giscus />
   </div>
 </Layout>
 
