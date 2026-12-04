@@ -1,5 +1,6 @@
 ---
 import { profile } from '../site';
+import { withBase } from '../utils/withBase';
 
 interface MenuItem {
   label: string;
@@ -45,7 +46,7 @@ const {
 <div class="blog-part is-menu" id="primary-menu" data-menu>
   {
     items.map((item) => (
-      <a href={item.href} class="blog-menu">
+      <a href={withBase(item.href)} class="blog-menu">
         {item.label}
         {item.external && (
           <svg
@@ -63,8 +64,8 @@ const {
       </a>
     ))
   }
-  <a href={mentionHref} class="blog-menu mention">{mention}</a>
-  <a href={subscribeHref} class="blog-menu subscribe">{subscribeLabel}</a>
+  <a href={withBase(mentionHref)} class="blog-menu mention">{mention}</a>
+  <a href={withBase(subscribeHref)} class="blog-menu subscribe">{subscribeLabel}</a>
 </div>
 
 <script>

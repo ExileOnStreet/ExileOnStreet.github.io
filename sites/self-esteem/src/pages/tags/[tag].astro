@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import PageLayout from '../../layouts/PageLayout.astro';
+import { withBase } from '../../utils/withBase';
 
 export async function getStaticPaths() {
   const posts = await getCollection('posts', ({ data }) => !data.draft);
@@ -28,11 +29,11 @@ const fmt = (d: Date) =>
   eyebrow="Tag"
   description={`${posts.length} essay${posts.length === 1 ? '' : 's'} tagged ${tag}.`}
 >
-  <p><a href="/blog">← All essays</a></p>
+  <p><a href={withBase('/blog')}>← All essays</a></p>
   <div class="post-list">
     {
       posts.map((post) => (
-        <a class="post-card" href={`/blog/${post.id}`}>
+        <a class="post-card" href={withBase(`/blog/${post.id}`)}>
           <div class="post-card__cover">
             <img src={post.data.cover} alt="" loading="lazy" />
           </div>

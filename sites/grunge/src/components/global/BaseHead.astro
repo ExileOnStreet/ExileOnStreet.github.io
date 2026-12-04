@@ -5,11 +5,12 @@ import { Font } from "astro:assets";
 // components
 import Seo, { type Props as SEOProps } from "../../components/global/Seo.astro";
 import profile from "@profile";
+import { withBase } from "../../utils/withBase";
 
 // Site-wide defaults (edit these once for your whole site) 
 const SITE_NAME    = profile.name;
 const TITLE_TMPL   = `%s | ${profile.name}`;
-const DEFAULT_OG   = "/og-image.png";   // place in /public/images/
+const DEFAULT_OG   = withBase("/og-image.png");   // place in /public/images/
 const THEME_COLOR  = "#111111";
 const LOCALE       = "en_US";
 
@@ -39,9 +40,9 @@ const {
 <head>
 	<meta charset="utf-8" />
 	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-	<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-	<link rel="icon" href="/favicon.ico" />
-	<link rel="sitemap" href="/sitemap-index.xml" />
+	<link rel="icon" type="image/svg+xml" href={withBase("/favicon.svg")} />
+	<link rel="icon" href={withBase("/favicon.ico")} />
+	<link rel="sitemap" href={withBase("/sitemap-index.xml")} />
 	<Font cssVariable="--font-grunge" />
 	<Font cssVariable="--font-mono" />
 	<meta name="generator" content={Astro.generator} />

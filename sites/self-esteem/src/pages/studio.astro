@@ -1,5 +1,6 @@
 ---
 import PageLayout from '../layouts/PageLayout.astro';
+import { withBase } from '../utils/withBase';
 ---
 
 <PageLayout
@@ -29,7 +30,7 @@ import PageLayout from '../layouts/PageLayout.astro';
 
     <h2>Get in touch</h2>
     <p>
-      Reach us via the <a href="/contact">contact page</a>. We read everything and reply to most
+      Reach us via the <a href={withBase('/contact')}>contact page</a>. We read everything and reply to most
       things.
     </p>
   </div>
