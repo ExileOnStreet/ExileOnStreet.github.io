@@ -7,6 +7,7 @@ import getWorks from '@/lib/getWorks.ts';
 import { getI18n } from "@/i18n/index"
 import { getRelativeLocaleUrl } from 'astro:i18n';
 import { siteConfig } from '@/site.config';
+import { withBase } from '@/utils/withBase';
 
 const { work }: Props = Astro.props;
 
@@ -39,12 +40,12 @@ if (nextIdx >= works.length) nextIdx = 0;
   <MemberGrid work={work} />
   <FloatBtns btns={[{
     type: 'link',
-    href: `/${works[preIdx].id}`,
+    href: withBase(`/${works[preIdx].id}`),
     icon: 'icon-[ooui--arrow-previous-ltr]',
     label: i18n('page_detail.prev'),
   }, {
     type: 'link',
-    href: `/${works[nextIdx].id}`,
+    href: withBase(`/${works[nextIdx].id}`),
     icon: 'icon-[ooui--arrow-previous-rtl]',
     label: i18n('page_detail.next'),
   }, {

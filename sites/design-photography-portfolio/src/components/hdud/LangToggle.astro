@@ -1,0 +1,51 @@
+---
+// Adapted from @hdud/common@1.1.0 components/LangToggle.astro (ISC License, © pysunday).
+import clsx from 'clsx';
+import { stripBase, withBase } from '@/utils/withBase';
+
+const langMap = {
+  zh: '简体中文',
+  'zh-hant': '繁體中文',
+  en: 'English',
+  ar: 'عربي',
+  de: 'Deutsch',
+  ko: '한국인',
+  ru: 'Русский',
+  fr: 'Français',
+  es: 'Español',
+  ja: '日本語',
+}
+const {
+  class: className,
+  langs = Object.keys(langMap),
+  locale = Astro.currentLocale
+} = Astro.props;
+const menus = langs.map((name) => ({
+  name,
+  label: langMap[name],
+  disabled: locale === name,
+  path: name === 'zh' ? '' : `/${name}`
+}))
+const localePrefix = new RegExp(`^/(zh-hant|${Object.keys(langMap).join('|')})(?=/|$)`)
+const pagePath = stripBase(Astro.url.pathname).replace(localePrefix, '') || '/'
+---
+<div class:list={["dropdown dropdown-center", className]}>
+  <button tabindex="0" role="button" class="flex m-1 text-2xl">
+    <span class="icon-[material-symbols--translate] size-5 xl:size-6" />
+  </button>
+  <ul tabindex="0" class="dropdown-content menu bg-[#333333] rounded-box z-1 w-max p-2 shadow-sm">
+    {
+      menus.map(it => {
+        const pathname = it.name === locale
+          ? 'javascript:void(0)'
+          : withBase(`${it.path}${pagePath}`);
+        return <a href={pathname} class={clsx(
+          "p-2",
+          it.name === locale ? 'text-green-600' : 'text-[#fafafa] hover:text-[#cccccc]'
+        )}>
+          {it.label}
+        </a>
+      })
+    }
+  </ul>
+</div>

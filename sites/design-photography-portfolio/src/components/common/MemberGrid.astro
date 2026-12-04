@@ -1,5 +1,6 @@
 ---
 import Image from '@/components/common/Image.tsx';
+import { withBase } from '@/utils/withBase';
 
 const { work } = Astro.props;
 ---
@@ -8,7 +9,7 @@ const { work } = Astro.props;
   {Object.entries(work.data.members).map(([mem, info]) => <div class="overflow-hidden mb-1 shadow-xl">
     <Image
       client:load
-      src={`${work.data.base}/${mem}`}
+      src={withBase(`${work.data.base}/${mem}`)}
       imageInfo={{ width: info[0], height: info[1] }}
       classNames={{
         img: "transition duration-300 ease-in-out hover:scale-108"

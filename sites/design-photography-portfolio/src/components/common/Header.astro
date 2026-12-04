@@ -1,6 +1,7 @@
 ---
 import { getRelativeLocaleUrl } from 'astro:i18n';
-import HdudHeader from '@hdud/common/components/Header.astro';
+import HdudHeader from '@/components/hdud/Header.astro';
+import { withBase } from '@/utils/withBase';
 import siteConfig from '@/site.config';
 import { getI18n } from "@/i18n/index"
 import { getMenus } from '@/config/menus';
@@ -21,13 +22,13 @@ function getTargetUrl() {
 >
   <div class="flex items-center gap-2">
     <a href={getTargetUrl()} class="inline-block max-md:hidden xl:hidden">
-      <img src="/images/hdud-logo.svg" class="size-8 md:size-10 xl:size-12 h-auto" />
+      <img src={withBase('/images/hdud-logo.svg')} class="size-8 md:size-10 xl:size-12 h-auto" />
     </a>
     <span class="max-md:hidden text-md max-md:text-xl xl:text-xl">{siteConfig.title}</span>
   </div>
   <div class="flex items-center gap-2" slot="center">
     <a href={getTargetUrl()} class="md:hidden xl:block">
-      <img src="/images/hdud-logo.svg" class="size-8 md:size-10 xl:size-12 h-auto" />
+      <img src={withBase('/images/hdud-logo.svg')} class="size-8 md:size-10 xl:size-12 h-auto" />
     </a>
     <span class="md:hidden text-md xl:text-xl">{siteConfig.title}</span>
   </div>
