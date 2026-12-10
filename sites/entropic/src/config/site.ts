@@ -27,6 +27,9 @@ export type SiteConfig = {
   homeSections: HomeSection[];
 };
 
+// HomeScreen wraps at spaces and only links linkLabel within one wrapped line, so it must not contain spaces.
+const aboutLinkLabel = "about-me";
+
 const obfuscateEmail = (email: string) => email.replace("@", " -at- ").replaceAll(".", " -dot- ");
 
 export const siteConfig: SiteConfig = {
@@ -45,7 +48,13 @@ export const siteConfig: SiteConfig = {
   homeSections: [
     {
       title: "TL;DR",
-      items: [...(profile.tagline ? [{ label: profile.tagline }] : []), { label: "My CVEs", href: "/cves/" }]
+      items: [
+        {
+          label: profile.tagline ? `${profile.tagline} -> ${aboutLinkLabel}` : aboutLinkLabel,
+          href: "/grunge/",
+          linkLabel: aboutLinkLabel
+        }
+      ]
     },
     {
       title: "Philes",
