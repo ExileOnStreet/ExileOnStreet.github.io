@@ -1,9 +1,70 @@
 {
-  "intro": [],
-  "interests": [],
-  "news": [],
-  "education": [],
-  "experience": [],
-  "publications": [],
-  "cv": ""
+  "intro": [
+    "I'm a PhD student in Computer Science at Example University, working on trustworthy machine learning systems.",
+    "My research sits between AI and systems security: I study how large models fail under adversarial pressure, and how to build tooling that finds those failures before attackers do. Before the PhD I spent a few years breaking binaries and fuzzing parsers, and that habit of asking \"how does this go wrong?\" still drives most of my work.",
+    "Outside the lab I write long-form notes on this site, tinker with retro hardware, and take too many photos of street signs."
+  ],
+  "interests": [
+    "Adversarial robustness of large language models",
+    "ML-guided fuzzing and vulnerability discovery",
+    "Program analysis for AI-generated code",
+    "Evaluation methodology for AI systems"
+  ],
+  "news": [
+    { "date": "2026-11", "text": "Placeholder: paper on LLM-guided fuzzing accepted at Example Security Symposium 2027." },
+    { "date": "2026-09", "text": "Placeholder: started a research internship at Example AI Lab." },
+    { "date": "2025-09", "text": "Placeholder: began my PhD at Example University." }
+  ],
+  "education": [
+    {
+      "title": "PhD in Computer Science",
+      "place": "Example University",
+      "period": "2025 - Present",
+      "text": "Placeholder: advised by Prof. A. Advisor. Research on the security and reliability of machine learning systems."
+    },
+    {
+      "title": "BSc in Computer Science",
+      "place": "Sample Institute of Technology",
+      "period": "2021 - 2025",
+      "text": "Placeholder: thesis on coverage-guided fuzzing of document parsers. Member of the campus CTF team."
+    }
+  ],
+  "experience": [
+    {
+      "title": "Research Intern",
+      "place": "Example AI Lab",
+      "period": "2026 - Present",
+      "text": "Placeholder: red-teaming code-generation models and building automated evaluation harnesses."
+    },
+    {
+      "title": "Security Research Assistant",
+      "place": "Sample Institute of Technology",
+      "period": "2023 - 2025",
+      "text": "Placeholder: fuzzed open-source libraries, triaged crashes and reported vulnerabilities to maintainers."
+    }
+  ],
+  "publications": [
+    {
+      "title": "Placeholder: Steering Fuzzers with Language Models",
+      "authors": "E. O. Street, B. Collaborator, A. Advisor",
+      "venue": "Example Security Symposium",
+      "year": "2027",
+      "text": "Placeholder abstract: we use a language model to propose structured seed inputs and mutation strategies, and show higher coverage on a set of parser benchmarks than standard coverage-guided fuzzing.",
+      "links": [
+        { "label": "Paper", "url": "https://example.com/paper" },
+        { "label": "Code", "url": "https://example.com/code" }
+      ]
+    },
+    {
+      "title": "Placeholder: When Code Models Lie About Tests",
+      "authors": "C. Coauthor, E. O. Street",
+      "venue": "Example Workshop on AI Safety",
+      "year": "2026",
+      "text": "Placeholder abstract: an empirical study of code-generation models that produce passing tests for incorrect code, with a taxonomy of failure modes.",
+      "links": [
+        { "label": "arXiv", "url": "https://example.com/arxiv" }
+      ]
+    }
+  ],
+  "cv": "https://example.com/cv.pdf"
 }
