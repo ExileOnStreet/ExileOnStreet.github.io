@@ -1,14 +1,10 @@
 ---
 // components
 import Link from "../elements/Link.astro";
+import { getVisibleSections } from "../../utils/sections";
 
-// links
-const navLinks = [
-    { title: "Home", href: "/" },
-    { title: "Works", href: "/works" },
-    { title: "About", href: "/about" },
-    { title: "Contact", href: "/contact" }
-]
+// links: the 404 page has no sections, so point at the single page rather than the current one
+const navLinks = (await getVisibleSections()).map((section) => ({ title: section.title, href: `/#${section.id}` }));
 ---
 
 <nav class="flex justify-end py-8 fixed top-0 right-6 left-0 z-50">
@@ -35,7 +31,7 @@ const navLinks = [
                 <ul class="flex flex-col p-6 gap-5 md:hidden text-center">
                     {
                         navLinks.map((link) => (
-                            <li><Link href={link.href} variant={'nav'}>{link.title}</Link></li>
+                            <li><Link href={link.href} variant={'nav'} data-close-nav>{link.title}</Link></li>
                         ))
                     }
                 </ul>
@@ -55,5 +51,11 @@ const navLinks = [
 
     closeBtn.addEventListener("click", () => {
         mobileNav.classList.add('hidden');
+    })
+
+    mobileNav.querySelectorAll('[data-close-nav]').forEach((link) => {
+        link.addEventListener("click", () => {
+            mobileNav.classList.add('hidden');
+        })
     })
 </script>

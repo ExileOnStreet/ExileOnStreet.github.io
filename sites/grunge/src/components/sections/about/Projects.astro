@@ -1,0 +1,25 @@
+---
+// components
+import Container from "../../elements/Container.astro";
+import Heading from "../../elements/Heading.astro";
+import Work from "../../elements/Work.astro";
+
+// content
+import { getProjects } from "../../../utils/sections";
+const projects = await getProjects();
+---
+
+<Container variant={'lg'} id="projects" class="scroll-mt-28 items-center">
+    <Heading tagName="h2" tagSize="h2" class="text-center">Projects</Heading>
+    <Container class="grid lg:grid-cols-2 grid-cols-1 gap-16">
+        {projects.map((project) => (
+            <Work
+                title={project.data.title}
+                category={project.data.category}
+                year={project.data.year}
+                summary={project.data.summary}
+                cover={project.data.cover}
+                url={project.data.url} />
+        ))}
+    </Container>
+</Container>

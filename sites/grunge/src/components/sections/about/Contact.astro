@@ -1,0 +1,30 @@
+---
+// components
+import Container from "../../elements/Container.astro";
+import Heading from "../../elements/Heading.astro";
+import ContactItem from "./ContactItem.astro";
+
+// content
+import profile from "@profile";
+import about from "../../../data/about";
+
+const items = [
+    ...(profile.email ? [{ title: "Email", contact: profile.email, href: `mailto:${profile.email}`, newWindow: false }] : []),
+    ...profile.socials.map((social) => ({
+        title: social.label,
+        contact: social.url.replace(/^https?:\/\//, ""),
+        href: social.url,
+        newWindow: true,
+    })),
+    ...(about.cv ? [{ title: "CV", contact: "Download", href: about.cv, newWindow: true }] : []),
+];
+---
+
+<Container variant={'xl'} id="contact" class="scroll-mt-28 text-base-900">
+    <Heading tagName="h2" tagSize="h2" class="text-center">Contact</Heading>
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 grid-cols-1 gap-8">
+        {items.map((item) => (
+            <ContactItem title={item.title} contact={item.contact} href={item.href} newWindow={item.newWindow} />
+        ))}
+    </div>
+</Container>

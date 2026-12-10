@@ -1,6 +1,7 @@
 ---
 // assets
 import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
 import symbol from "../../assets/ui/symbol.svg";
 import vinylT from "../../assets/work-card/vinyltexture.jpg";
 import vinylD from "../../assets/work-card/vinyldisk.png";
@@ -14,22 +15,39 @@ import Heading from "../elements/Heading.astro";
 import { withBase } from "../../utils/withBase";
 
 // props
-const { slug, featuredImage, title, client, category } = Astro.props;
+interface Props {
+    title: string;
+    category: string;
+    year: string;
+    summary: string;
+    cover?: ImageMetadata;
+    url?: string;
+}
+
+const { title, category, year, summary, cover, url } = Astro.props;
+const Wrapper = url ? "a" : "div";
+const linkProps = url ? { href: withBase(url), target: "_blank", rel: "noopener noreferrer" } : {};
+const size = "xl:w-[350px] lg:w-[300px] md:w-[400px] sm:w-[250px] w-[200px]";
 ---
 
 <div class="group lg:m-auto">
-    <a href={withBase(`/works/${slug}`)}>
-        <div class="relative xl:w-[350px] xl:h-[350px] lg:w-[300px] lg:h-[300px] md:w-[400px] md:h-[400px] sm:w-[250px] sm:h-[250px] w-[200px] h-[200px] overflow-visible mb-4">
+    <Wrapper {...linkProps}>
+        <div class:list={["relative xl:h-[350px] lg:h-[300px] md:h-[400px] sm:h-[250px] h-[200px] overflow-visible mb-4", size]}>
             <div class="absolute top-2 left-2 z-40 bg-base-900 border-2 border-base-100 px-4 flex gap-2">
                 <Text variant={'lg'} class="text-base-100">{category}</Text>
                 <Image src={symbol} alt="UI Symbol" width={30} loading="lazy"/>
             </div>
             <div style=`background-image: url(${vinylTexture.src})` class="absolute inset-0 bg-cover opacity-40 z-30"></div>
-            <Image src={featuredImage} alt={title} class="relative w-full h-full object-cover z-20" loading="lazy" width={400}/>
-            <div style=`background-image: url(${vinylDisk.src})` class="absolute top-0 -right-12 bg-cover z-0 xl:w-[350px] xl:h-[350px] lg:w-[300px] lg:h-[300px] md:w-[400px] md:h-[400px] sm:w-[250px] sm:h-[250px] w-[200px] h-[200px] transition-all duration-500 ease-in-out group-hover:-right-24 animate-spin"></div>
+            {cover
+                ? <Image src={cover} alt={title} class="relative w-full h-full object-cover z-20" loading="lazy" width={400}/>
+                : <div class="relative w-full h-full z-20 bg-base-100 border-2 border-base-900 flex items-end p-4">
+                    <Text variant={'xl'} class="text-base-900">{year}</Text>
+                  </div>
+            }
+            <div style=`background-image: url(${vinylDisk.src})` class:list={["absolute top-0 -right-12 bg-cover z-0 xl:h-[350px] lg:h-[300px] md:h-[400px] sm:h-[250px] h-[200px] transition-all duration-500 ease-in-out group-hover:-right-24 animate-spin", size]}></div>
         </div>
-        <Heading tagName="h3" tagSize="h4" class="group-hover:underline">{title}</Heading>
-        <Text variant={'md'}>{client}</Text>
-    </a>
+        <Heading tagName="h3" tagSize="h4" class={url ? "group-hover:underline" : undefined}>{title}</Heading>
+        <Text variant={'md'}>{category} / {year}</Text>
+        <Text variant={'sm'} class={`text-base-900 mt-2 ${size}`}>{summary}</Text>
+    </Wrapper>
 </div>
-

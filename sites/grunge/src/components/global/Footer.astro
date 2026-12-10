@@ -5,16 +5,15 @@ import Heading from "../elements/Heading.astro";
 import Text from "../elements/Text.astro";
 import Link from "../elements/Link.astro";
 import profile from "@profile";
+import { getVisibleSections } from "../../utils/sections";
 
 // links
 const socials = profile.socials.map((social) => ({ title: social.label, href: social.url }));
 const year = new Date().getFullYear();
 
 const navigation = [
-    { title: "Home", href: "/" },
-    { title: "Works", href: "/works" },
-    { title: "About", href: "/about" },
-    { title: "Contact", href: "/contact" }
+    { title: "Top", href: "/#top" },
+    ...(await getVisibleSections()).map((section) => ({ title: section.title, href: `/#${section.id}` })),
 ]
 ---
 
@@ -25,7 +24,7 @@ const navigation = [
             <ul>
                 {
                     socials.map((social) => (
-                        <li><Link variant={'nav'} href={social.href}>{social.title}</Link></li>
+                        <li><Link variant={'nav'} href={social.href} newWindow>{social.title}</Link></li>
                     ))
                 }
             </ul>

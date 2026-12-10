@@ -19,6 +19,10 @@ live under their own subpath.
   its place in the build output, and its link on the Entropic home page.
 - `profile/profile.json`: name, email, social links and site URL shared by every site. Sites import it
   as `@profile` (and the registry as `@sites`).
+- `profile/about.json`: intro, interests, news, education, experience, publications and CV link for the
+  self-introduction page ([Grunge](sites/grunge), imported as `@about`). Empty sections are hidden;
+  projects are Markdown files in `sites/grunge/src/content/projects/`, and an optional portrait goes
+  in `sites/grunge/src/assets/images/me.jpg`.
 - `profile/astro-shared.mjs`: helpers every `astro.config.mjs` uses for `site`, `base` and the aliases.
 - `scripts/build-all.mjs`: installs and builds every site from `sites.json` into `site/`.
 - `.github/workflows/deploy-pages.yml`: runs the build and deploys on every push to `entrance`.

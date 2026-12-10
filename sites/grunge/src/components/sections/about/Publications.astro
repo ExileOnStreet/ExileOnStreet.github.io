@@ -1,0 +1,29 @@
+---
+// components
+import Container from "../../elements/Container.astro";
+import Heading from "../../elements/Heading.astro";
+import ResumeDropdown from "../../elements/ResumeDropdown.astro";
+import ContainerBottom from "../../elements/ContainerBottom.astro";
+
+// content
+import about from "../../../data/about";
+---
+
+<Container variant={'md'} id="publications" class="scroll-mt-28">
+    <Heading tagName="h2" tagSize="h2" class="text-center">Publications</Heading>
+    <div class="flex flex-col gap-4">
+        <Container class="flex flex-col gap-4 p-6 border-3 border-base-900">
+            {
+                about.publications.map((p) => (
+                    <ResumeDropdown
+                        title={p.title}
+                        place={p.authors}
+                        period={[p.venue, p.year].filter(Boolean).join(", ")}
+                        text={p.text}
+                        links={p.links} />
+                ))
+            }
+        </Container>
+        <ContainerBottom />
+    </div>
+</Container>

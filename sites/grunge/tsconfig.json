@@ -5,6 +5,7 @@
   "compilerOptions": {
     "paths": {
       "@profile": ["../../profile/profile.json"],
+      "@about": ["../../profile/about.json"],
       "@sites": ["../../sites.json"]
     }
   }
