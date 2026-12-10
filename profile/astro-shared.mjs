@@ -20,6 +20,31 @@ export function base(id) {
   return `/${entry.mount}`;
 }
 
+// Astro applies `base` to its own routes but not to root-absolute links and images written in
+// Markdown, so `![](/image.jpg)` would point outside the site's subpath.
+export function rehypeBase(id) {
+  const prefix = base(id).replace(/\/$/, "");
+  const withPrefix = (value) =>
+    typeof value === "string" &&
+    value.startsWith("/") &&
+    !value.startsWith("//") &&
+    value !== prefix &&
+    !value.startsWith(`${prefix}/`)
+      ? `${prefix}${value}`
+      : value;
+  const visit = (node) => {
+    if (node.type === "element" && node.properties) {
+      for (const key of ["href", "src"]) {
+        if (key in node.properties) {
+          node.properties[key] = withPrefix(node.properties[key]);
+        }
+      }
+    }
+    node.children?.forEach(visit);
+  };
+  return () => visit;
+}
+
 export const sharedVite = {
   resolve: {
     alias: {

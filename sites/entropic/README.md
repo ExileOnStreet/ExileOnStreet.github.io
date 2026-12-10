@@ -1,7 +1,10 @@
 Entropic
 ========
 
-Entropic is a retro textmode blog theme for purists.
+The home page of <https://exileonstreet.github.io>, served at `/`.  It is
+based on [Entropic](https://github.com/CuB3y0nd/entropic) by CuB3y0nd (MIT
+License, see `LICENSE`), a retro textmode blog theme for purists.  The other
+sites are listed on the home page from `sites.json` at the repo root.
 
 The implementation is modern Astro.  The surface is not: fixed-width text,
 ASCII frames, volume indexes, ANSI colors, bitmap CJK glyphs, and plain `.phile`
@@ -161,12 +164,3 @@ The command regenerates:
 Regenerating these assets requires `fonttools`.  If `pyftsubset` is already on
 `PATH`, the scripts use it directly.  Otherwise, with `uv` installed, the
 scripts resolve `fonttools` automatically and keep the uv cache under `/tmp`.
-
-
-Branches
---------
-
-`master` is stable.  `dev` is integration.
-
-Feature and fix work should branch from `dev`.  Pull requests should be
-squash-merged.  Commits should be signed and should use Conventional Commits.

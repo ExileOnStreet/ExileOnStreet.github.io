@@ -3,7 +3,7 @@ import { defineConfig } from "astro/config";
 import mdx from "@astrojs/mdx";
 import sitemap from "@astrojs/sitemap";
 import tailwind from "@astrojs/tailwind";
-import { base, sharedVite, site } from "../../profile/astro-shared.mjs";
+import { base, rehypeBase, sharedVite, site } from "../../profile/astro-shared.mjs";
 
 // https://astro.build/config
 export default defineConfig({
@@ -13,6 +13,7 @@ export default defineConfig({
   integrations: [mdx(), sitemap(), tailwind()],
   vite: sharedVite,
   markdown: {
+    rehypePlugins: [rehypeBase("token-template")],
     shikiConfig: {
       theme: "github-dark-high-contrast",
     },

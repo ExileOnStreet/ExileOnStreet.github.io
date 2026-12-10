@@ -46,7 +46,9 @@ The proxy remembers the site of the last page loaded, so with tabs open on two d
 reload the tab you switch to.
 
 Inside a site, links to its own pages must include the base path. The templates use a
-`withBase()` helper in `src/utils/withBase.ts` for this.
+`withBase()` helper in `src/utils/withBase.ts` for this. Markdown content is not covered by it;
+a site that adds `rehypeBase(id)` from `profile/astro-shared.mjs` to `markdown.rehypePlugins`
+(Token Template does) gets the base added to root-absolute links and images in its Markdown.
 
 To install Entropic's pre-commit hook, which unstages philes marked `redacted: true`:
 
