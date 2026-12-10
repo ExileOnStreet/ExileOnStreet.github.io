@@ -1,95 +1,25 @@
-# Self Esteem (Astro Template)
+# Self Esteem
 
-![Magazine cover homepage](public/hero.jpeg)
+A magazine-style site of <https://exileonstreet.github.io>, served at `/self-esteem/`. It still
+carries the template's demo articles.
 
-[![Live preview](https://img.shields.io/badge/▶_Live_preview-121418?style=for-the-badge&labelColor=121418&color=e9e6e4)](https://miro.build/templates/self-esteem)
+## Content
 
-A magazine-style editorial template built with [Astro](https://astro.build). Original layout by [Aysenur Turk](https://codepen.io/TurkAysenur/pen/gOmMgpx), re-implemented here as a full project.
+- `src/content/posts/*.md`: blog posts, listed at `blog/` and by tag.
+- `src/content/featured/*.md`: the articles featured on the home page.
+- `src/content/work/*.md`: the issues on the `work/` page.
+- `src/site.ts`: the site name and brand, taken from `profile/profile.json` at the repo root.
 
-## Quick start
+The collection schemas are in `src/content.config.ts`, and `src/pages/_template.astro.example` is a
+starting point for new pages.
 
-Scaffold a new project from this template:
+## Commands
 
-```bash
-# npm
-npm create astro@latest -- --template m-durana/self-esteem-astro
+From the repo root, `npm run dev` serves every site behind one proxy and `npm run dev:self-esteem`
+serves this one on its own. In this directory, `npm ci` installs dependencies and `npm run build`
+builds into `dist/`.
 
-# pnpm
-pnpm create astro@latest --template m-durana/self-esteem-astro
+## Credits
 
-# yarn
-yarn create astro --template m-durana/self-esteem-astro
-
-# bun
-bun create astro@latest --template m-durana/self-esteem-astro
-```
-
-Or use the "Use template" button in the top right or clone directly:
-
-```bash
-git clone https://github.com/m-durana/self-esteem-astro.git
-cd self-esteem-astro
-npm install
-```
-
-Then:
-
-```bash
-npm run dev      # http://localhost:4321
-npm run build    # static output to ./dist
-```
-
-## Features
-
-- Full-viewport magazine homepage (`/`)
-- `/blog` index + `/blog/[slug]` MDX post pages with prev/next
-- `/tags/[tag]` pages generated from post frontmatter
-- `/studio`, `/contact`, `/work` (data-driven), `/404`
-- RSS at `/rss.xml`, OG/Twitter meta in `BaseLayout`
-- `PageLayout` + `_template.astro.example` for creating new pages
-
-## Structure
-
-```
-src/
-├── components/      Menu, Footer, FeaturedArticle, Sidebar, Marquee, Circle, StickyHeader
-├── content/         posts/ (md+mdx), featured/, work/
-├── content.config.ts
-├── layouts/         BaseLayout, PageLayout
-├── pages/           index, blog/, tags/, studio, contact, work, 404, rss.xml
-└── styles/global.scss
-```
-
-See [STYLEGUIDE.md](STYLEGUIDE.md) for tokens, type scale, and a guide for staying on-brand.
-
-## Authoring a post
-
-Drop a `.md` or `.mdx` file in `src/content/posts/`:
-
-```md
----
-title: 'Your Article Title'
-bigTitle: 'Hero'
-emphasis: 'Word' # optional, italicised inside the headline
-headline: 'Sharing The {emphasis} Acclaim About Motivation'
-excerpt: 'Teaser shown on the cover and in /blog.'
-author: 'Jane Doe'
-date: 2026-01-01
-cover: 'https://images.unsplash.com/...'
-tags: ['attention', 'quiet']
-featured: true # appear on the magazine cover
-pageNumber: 'NO. 01' # optional, used by the sticky header
----
-
-Long-form body.
-```
-
-Sidebar entries (`src/content/featured/`) and portfolio items (`src/content/work/`) use smaller schemas; see `content.config.ts`.
-
-## Adding a subpage
-
-Copy `src/pages/_template.astro.example` to `src/pages/<name>.astro`, edit the props, add a link in `src/components/Menu.astro` if it should appear in nav.
-
-## License
-
-MIT License. Original CodePen layout © Aysenur Turk
+Based on [Self Esteem](https://github.com/m-durana/self-esteem-astro) by Miro Durana (MIT License,
+see `LICENSE`), itself built on a layout by [Aysenur Turk](https://codepen.io/TurkAysenur/pen/gOmMgpx).

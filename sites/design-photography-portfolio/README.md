@@ -1,35 +1,33 @@
-![Design Photography Portfolio](https://readme-typing-svg.demolab.com/?font=Roboto&size=40&duration=4000&pause=2000&color=5D5D5D&center=true&vCenter=true&width=540&lines=Design+Photography+Portfolio.)
+# Design / Photography Portfolio
 
-Astro Theme: https://astro.build/themes/details/designphotographyportfolio/
+An image gallery of <https://exileonstreet.github.io>, served at `/design-photography-portfolio/`.
+It still carries the template's demo portfolios.
 
-Live Demo: https://cosmic-cactus-65b8d8.netlify.app/en/
+## Content
 
-## Documentation
+- `src/data/works/*.md`: one file per portfolio, with its metadata.
+- `public/images/works/`: the compressed images for each portfolio.
+- `src/data/imageInfo.json`: image dimensions, used to lay out the masonry grid without shifting.
+- `src/data/pages/about_*.md`: the About page, one file per language.
 
-We provide both **English** and **Chinese** documentation for this project.  
-Please check the files in the `docs` directory for more details:
+To add a portfolio, put its original images in `source-image/<portfolio-name>/` (`png` or `jpg`,
+including a `main.[png|jpg]` cover) together with a `main.md` holding its metadata, then run
+`npm run compress-images`. The script writes WebP and AVIF versions to `public/images/works/`, records
+their sizes in `src/data/imageInfo.json`, and copies `main.md` to `src/data/works/<portfolio-name>.md`.
 
-- [English documentation](./docs/README-en.md)
-- [中文文档](./docs/README-zh.md)
+`source-image/` is not committed, and the script rewrites `src/data/imageInfo.json` from whatever is
+in it. Running it with only a new portfolio there drops the sizes of every existing one, so merge
+the new entries into the committed file instead of replacing it.
 
-## Shows
+## Commands
 
-**light mode**
+From the repo root, `npm run dev` serves every site behind one proxy and
+`npm run dev:design-photography-portfolio` serves this one on its own. In this directory, `npm ci`
+installs dependencies and `npm run build` builds into `dist/`.
 
-![light mode](./public/images/screenshot-light.webp)
+## Credits
 
-**dark mode**
-
-![dark mode](./public/images/screenshot-dark.webp)
-
-**phone**
-
-![phone](./public/images/screenshot-phone.webp)
-
-## Usages
-
-**You can submit your website to be displayed here.**
-
-Tutu Designer: https://rabbitit.fun
-
-![DesignPhotographyPortfolio Stars](https://api.star-history.com/svg?repos=pysunday/DesignPhotographyPortfolio)
+Based on [DesignPhotographyPortfolio](https://github.com/pysunday/DesignPhotographyPortfolio) by
+pysunday, which has no licence file upstream; its author describes it as a free template. The files
+in `src/components/hdud/` and `src/layouts/BaseLayout.astro` adapt parts of
+[@hdud/common](https://github.com/pysunday/hdud-common) by pysunday (ISC License).
