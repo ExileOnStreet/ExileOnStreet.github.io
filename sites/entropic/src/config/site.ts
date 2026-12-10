@@ -29,6 +29,8 @@ export type SiteConfig = {
 
 // HomeScreen wraps at spaces and only links linkLabel within one wrapped line, so it must not contain spaces.
 const aboutLinkLabel = "about-me";
+// Reached through the about-me link instead of the Philes list.
+const aboutSiteId = "grunge";
 
 const obfuscateEmail = (email: string) => email.replace("@", " -at- ").replaceAll(".", " -dot- ");
 
@@ -51,14 +53,16 @@ export const siteConfig: SiteConfig = {
       items: [
         {
           label: profile.tagline ? `${profile.tagline} -> ${aboutLinkLabel}` : aboutLinkLabel,
-          href: "/grunge/",
+          href: `/${aboutSiteId}/`,
           linkLabel: aboutLinkLabel
         }
       ]
     },
     {
       title: "Philes",
-      items: sites.filter((entry) => entry.mount).map((entry) => ({ label: entry.label, href: `/${entry.mount}/` }))
+      items: sites
+        .filter((entry) => entry.mount && entry.id !== aboutSiteId)
+        .map((entry) => ({ label: entry.label, href: `/${entry.mount}/` }))
     },
     {
       title: "Research",
