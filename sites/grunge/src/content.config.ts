@@ -2,24 +2,18 @@ import { glob } from 'astro/loaders';
 import { defineCollection } from 'astro:content'; 
 import { z } from 'astro/zod'
 
-const works = defineCollection({
-    loader: glob({pattern: "src/content/**/*.md"}),
+const projects = defineCollection({
+    loader: glob({ pattern: "*.md", base: "./src/content/projects" }),
     schema: ({image}) => z.object({
         title: z.string().max(50),
-        slug: z.string(),
-        client: z.string().max(50),
-        category: z.enum(["UI/UX Design", "Web Design", "Art Direction", "Product Design", "Branding"]),
-        services: z.string().max(65),
         year: z.string().max(4),
-        featuredImage: image(),
-        imageTwo: image(),
-        imageThree: image(),
-        imageFour: image(),
-        liveSite: z.url(),
-        description: z.string().max(350),
-        isFeatured: z.boolean(),
-        isDraft: z.boolean()
+        category: z.string().max(30),
+        summary: z.string().max(350),
+        cover: image().optional(),
+        url: z.url().optional(),
+        order: z.number().default(0),
+        draft: z.boolean().default(false)
     })
 })
 
-export const collections = { works };
+export const collections = { projects };

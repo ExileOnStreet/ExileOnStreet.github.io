@@ -88,6 +88,8 @@ function renderLabel(item: HomeItem, label: string): string {
 
       return `${textHtml(before)}${linkedHtml}${textHtml(after)}`;
     }
+
+    return textHtml(label);
   }
 
   return item.external ? externalLink(item.href, label) : link(item.href, label);

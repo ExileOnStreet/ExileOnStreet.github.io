@@ -4,19 +4,38 @@ import Layout from '../layouts/Layout.astro';
 
 // components
 import Hero from '../components/sections/home/Hero.astro';
-import SelectedWorks from '../components/sections/home/SelectedWorks.astro';
-import Services from '../components/sections/home/Services.astro';
-import About from '../components/sections/home/About.astro';
-import Faq from '../components/sections/home/Faq.astro';
+import Intro from '../components/sections/about/Intro.astro';
+import Interests from '../components/sections/about/Interests.astro';
+import News from '../components/sections/about/News.astro';
+import Education from '../components/sections/about/Education.astro';
+import Experience from '../components/sections/about/Experience.astro';
+import Publications from '../components/sections/about/Publications.astro';
+import Projects from '../components/sections/about/Projects.astro';
+import Contact from '../components/sections/about/Contact.astro';
+
+import profile from "@profile";
+import { getSections } from "../utils/sections";
+
+const components = {
+    about: Intro,
+    interests: Interests,
+    news: News,
+    education: Education,
+    experience: Experience,
+    publications: Publications,
+    projects: Projects,
+    contact: Contact,
+};
+
+const sections = (await getSections())
+    .filter((section) => section.visible)
+    .map((section) => ({ ...section, Component: components[section.id as keyof typeof components] }));
 ---
 
 <Layout 
-    title="Home"
-    description="Portfolio template with a grunge aesthetic."
+    title="About"
+    description={profile.tagline || `About ${profile.name}`}
 >
     <Hero />
-    <SelectedWorks />
-    <Services />
-    <About />
-    <Faq />
+    {sections.map(({ Component }) => <Component />)}
 </Layout>

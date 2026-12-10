@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url";
 export const repoRoot = join(dirname(fileURLToPath(import.meta.url)), "..");
 
 const profilePath = join(repoRoot, "profile", "profile.json");
+const aboutPath = join(repoRoot, "profile", "about.json");
 const sitesPath = join(repoRoot, "sites.json");
 const profile = JSON.parse(readFileSync(profilePath, "utf8"));
 const sites = JSON.parse(readFileSync(sitesPath, "utf8"));
@@ -23,6 +24,7 @@ export const sharedVite = {
   resolve: {
     alias: {
       "@profile": profilePath,
+      "@about": aboutPath,
       "@sites": sitesPath
     }
   },
