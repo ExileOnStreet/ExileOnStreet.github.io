@@ -1,5 +1,15 @@
 ---
-import App from '@/components/pages/404.astro'
+import Layout from "@/layouts/Layout.astro";
+import { defaultLocale, localeHref, t } from "@/i18n";
+
+const s = t(defaultLocale);
 ---
 
-<App /> 
+<Layout title="404" notFound>
+  <section class="not-found">
+    <p class="not-found__code">404</p>
+    <h1>{s.notFound.title}</h1>
+    <p>{s.notFound.text}</p>
+    <a href={localeHref(defaultLocale, "/")}>{s.notFound.home}</a>
+  </section>
+</Layout>

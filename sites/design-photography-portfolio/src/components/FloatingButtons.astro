@@ -1,0 +1,47 @@
+---
+import Icon from "./Icon.astro";
+import ThemeToggle from "./ThemeToggle.astro";
+import { t, type Locale } from "@/i18n";
+
+type Props = {
+  locale: Locale;
+  prev?: string;
+  next?: string;
+};
+const { locale, prev, next } = Astro.props;
+const s = t(locale);
+---
+
+<div class="float-buttons">
+  {
+    prev && (
+      <a href={prev} class="float-button float-button--labelled" aria-label={s.album.prev}>
+        <Icon name="arrow-left" />
+        <span>{s.album.prev}</span>
+      </a>
+    )
+  }
+  {
+    next && (
+      <a href={next} class="float-button float-button--labelled" aria-label={s.album.next}>
+        <Icon name="arrow-right" />
+        <span>{s.album.next}</span>
+      </a>
+    )
+  }
+  <ThemeToggle label={s.theme} class="float-button" />
+  <button type="button" class="float-button float-button--labelled float-button--top" data-to-top aria-label={s.top} hidden>
+    <Icon name="arrow-up" />
+    <span>{s.top}</span>
+  </button>
+</div>
+
+<script>
+  const top = document.querySelector<HTMLButtonElement>("[data-to-top]");
+  if (top) {
+    const update = () => (top.hidden = window.scrollY <= 200);
+    window.addEventListener("scroll", update, { passive: true });
+    update();
+    top.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+  }
+</script>

@@ -1,0 +1,29 @@
+---
+import type { Photo } from "@/lib/albums";
+
+// scripts/add-photos.mjs writes `<name>-sm` copies at most this wide.
+const SMALL_WIDTH = 960;
+
+type Props = { photo: Photo; alt: string; sizes: string; eager?: boolean };
+const { photo, alt, sizes, eager = false } = Astro.props;
+
+const srcset = (ext: string) =>
+  photo.width > SMALL_WIDTH
+    ? `${photo.src}-sm.${ext} ${SMALL_WIDTH}w, ${photo.src}.${ext} ${photo.width}w`
+    : `${photo.src}-sm.${ext} ${photo.width}w`;
+---
+
+<picture>
+  <source srcset={srcset("avif")} sizes={sizes} type="image/avif" />
+  <img
+    src={`${photo.src}-sm.webp`}
+    srcset={srcset("webp")}
+    sizes={sizes}
+    width={photo.width}
+    height={photo.height}
+    alt={alt}
+    loading={eager ? "eager" : "lazy"}
+    decoding="async"
+    onload="this.closest('.tile')?.classList.add('is-loaded')"
+  />
+</picture>

@@ -1,0 +1,37 @@
+---
+import { render } from "astro:content";
+import FloatingButtons from "@/components/FloatingButtons.astro";
+import Lightbox from "@/components/Lightbox.astro";
+import PhotoWall from "@/components/PhotoWall.astro";
+import Layout from "@/layouts/Layout.astro";
+import { getAlbums } from "@/lib/albums";
+import { localeHref, localeStaticPaths } from "@/i18n";
+
+export async function getStaticPaths() {
+  const albums = await getAlbums();
+  return localeStaticPaths().flatMap(({ params, props }) =>
+    albums.map((album, i) => ({
+      params: { ...params, album: album.id },
+      props: {
+        ...props,
+        album,
+        prev: albums[(i - 1 + albums.length) % albums.length].id,
+        next: albums[(i + 1) % albums.length].id,
+      },
+    })),
+  );
+}
+
+const { locale, album, prev, next } = Astro.props;
+const { Content } = await render(album.entry);
+---
+
+<Layout title={album.title}>
+  <article class="album-text">
+    <Content />
+  </article>
+  <hr class="divider" />
+  <PhotoWall photos={album.photos} locale={locale} variant="album" />
+  <Lightbox locale={locale} />
+  <FloatingButtons locale={locale} prev={localeHref(locale, `/${prev}/`)} next={localeHref(locale, `/${next}/`)} />
+</Layout>

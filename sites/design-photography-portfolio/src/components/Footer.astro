@@ -1,0 +1,22 @@
+---
+import { localeHref, t, type Locale } from "@/i18n";
+import { site } from "@/site";
+import { withBase } from "@/utils/withBase";
+
+type Props = { locale: Locale };
+const { locale } = Astro.props;
+const s = t(locale);
+const links = [
+  { label: s.nav.all, href: localeHref(locale, "/") },
+  { label: s.nav.works, href: localeHref(locale, "/works/") },
+  { label: s.nav.about, href: localeHref(locale, "/about/") },
+  ...(site.email ? [{ label: s.nav.contact, href: `mailto:${site.email}` }] : []),
+];
+---
+
+<footer class="site-footer">
+  <p>&copy; {new Date().getFullYear()} <a href={withBase(site.homeUrl)}>{site.author}.</a> {s.rights}</p>
+  <nav>
+    {links.map((link) => <a href={link.href}>{link.label}</a>)}
+  </nav>
+</footer>

@@ -1,0 +1,47 @@
+---
+import FloatingButtons from "@/components/FloatingButtons.astro";
+import Icon from "@/components/Icon.astro";
+import Lightbox from "@/components/Lightbox.astro";
+import PhotoWall from "@/components/PhotoWall.astro";
+import Layout from "@/layouts/Layout.astro";
+import { getAlbums, shuffle } from "@/lib/albums";
+import { localeStaticPaths, t, type Locale } from "@/i18n";
+
+export const getStaticPaths = localeStaticPaths;
+
+const { locale } = Astro.props as { locale: Locale };
+const s = t(locale);
+const albums = await getAlbums();
+const photos = shuffle(albums.flatMap((album) => [album.cover, ...album.photos]));
+---
+
+<Layout title={s.nav.all}>
+  <PhotoWall photos={photos} locale={locale} variant="home" id="wall" />
+  <button type="button" class="shuffle-button" data-shuffle aria-label={s.shuffle}>
+    <Icon name="shuffle" />
+  </button>
+  <Lightbox locale={locale} />
+  <FloatingButtons locale={locale} />
+</Layout>
+
+<script>
+  const wall = document.getElementById("wall");
+  const button = document.querySelector<HTMLButtonElement>("[data-shuffle]");
+  if (wall && button) {
+    let turns = 0;
+    let last = 0;
+    button.addEventListener("click", () => {
+      // One shuffle per spin.
+      if (Date.now() - last < 1000) return;
+      last = Date.now();
+      const tiles = [...wall.children];
+      for (let i = tiles.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [tiles[i], tiles[j]] = [tiles[j], tiles[i]];
+      }
+      wall.append(...tiles);
+      turns += 2;
+      button.style.rotate = `${turns * 360}deg`;
+    });
+  }
+</script>

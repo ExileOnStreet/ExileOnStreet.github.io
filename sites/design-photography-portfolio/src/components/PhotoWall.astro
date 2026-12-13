@@ -1,0 +1,30 @@
+---
+import Photo from "./Photo.astro";
+import type { Photo as PhotoData } from "@/lib/albums";
+import { t, type Locale } from "@/i18n";
+
+type Props = {
+  photos: PhotoData[];
+  locale: Locale;
+  /** `home` is the dense, near-grayscale wall; `album` is wider and in colour. */
+  variant: "home" | "album";
+  id?: string;
+};
+const { photos, locale, variant, id } = Astro.props;
+const s = t(locale);
+// Column widths per breakpoint, from global.css.
+const sizes =
+  variant === "home"
+    ? "(min-width: 1280px) 17vw, (min-width: 640px) 25vw, 50vw"
+    : "(min-width: 1280px) 34vw, (min-width: 640px) 50vw, 100vw";
+---
+
+<div class:list={["wall", `wall--${variant}`]} id={id} data-photo-group>
+  {
+    photos.map((photo, i) => (
+      <a class="tile" href={`${photo.src}.webp`} data-photo data-src={photo.src} data-width={photo.width} data-height={photo.height}>
+        <Photo photo={photo} alt={photo.n ? s.photo(photo.album, photo.n) : photo.album} sizes={sizes} eager={i < 6} />
+      </a>
+    ))
+  }
+</div>
