@@ -21,7 +21,7 @@ export type HomeSection = {
 };
 
 export type HomeBanner = {
-  /** Drawn in FIGlet's "Bloody" font at build time. Letters and spaces only; case doesn't matter. */
+  /** Drawn in FIGlet's "Bloody" font at build time: letters, digits, spaces and `! . - ? :`; case doesn't matter. */
   text: string;
   /** Shown instead when `text` matches `defaultText`, is empty, or has characters the font can't draw. */
   defaultText: string;

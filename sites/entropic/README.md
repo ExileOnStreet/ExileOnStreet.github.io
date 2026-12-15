@@ -43,11 +43,12 @@ The banner at the top of the home page is the word in `homeBanner.text`
 `src/modules/textmode/banner/render.ts`.  Change the word and rebuild, or save
 it with `pnpm dev` running, to get a new banner in the same style.
 
-Bloody has letters and spaces only, and draws upper and lower case the same.
-Anything else, such as digits, punctuation, or CJK, makes the build print a
-warning and fall back to `homeBanner.defaultArt`, the hand-tuned "entropic"
-banner.  That art is also used when `text` is empty or equal to
-`homeBanner.defaultText`.
+Bloody itself has only letters, `!` and `.`, and draws upper and lower case
+the same.  The digits and `- ? :` are drawn for this site in
+`src/modules/textmode/banner/glyphs.ts`; add a character there to support it.
+Anything else, such as `@` or CJK, makes the build print a warning and fall
+back to `homeBanner.defaultArt`, the hand-tuned "entropic" banner.  That art is
+also used when `text` is empty or equal to `homeBanner.defaultText`.
 
 Long words make the banner wider.  Small screens scale it down to fit.
 
