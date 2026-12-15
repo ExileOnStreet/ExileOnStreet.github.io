@@ -25,6 +25,7 @@
     "@astrojs/check": "^0.9.9",
     "@chenglou/pretext": "^0.0.7",
     "astro": "^7.0.0",
+    "figlet": "^1.13.0",
     "typescript": "^5.8.3",
     "yaml": "^2.9.0"
   },

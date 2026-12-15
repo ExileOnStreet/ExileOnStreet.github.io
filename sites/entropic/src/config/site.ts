@@ -20,10 +20,18 @@ export type HomeSection = {
   };
 };
 
+export type HomeBanner = {
+  /** Drawn in FIGlet's "Bloody" font at build time: letters, digits, spaces and `! . - ? :`; case doesn't matter. */
+  text: string;
+  /** Shown instead when `text` matches `defaultText`, is empty, or has characters the font can't draw. */
+  defaultText: string;
+  defaultArt: string;
+};
+
 export type SiteConfig = {
   name: string;
   description: string;
-  homeAsciiArt: string;
+  homeBanner: HomeBanner;
   homeSections: HomeSection[];
 };
 
@@ -37,7 +45,10 @@ const obfuscateEmail = (email: string) => email.replace("@", " -at- ").replaceAl
 export const siteConfig: SiteConfig = {
   name: profile.name,
   description: "A collection of visual experiments and portfolio templates.",
-  homeAsciiArt: `▓█████  ███▄    █ ▄▄▄█████▓ ██▀███   ▒█████   ██▓███   ██▓ ▄████▄
+  homeBanner: {
+    text: "entropic",
+    defaultText: "entropic",
+    defaultArt: `▓█████  ███▄    █ ▄▄▄█████▓ ██▀███   ▒█████   ██▓███   ██▓ ▄████▄
 ▓█   ▀  ██ ▀█   █ ▓  ██▒ ▓▒▓██ ▒ ██▒▒██▒  ██▒▓██░  ██▒▓██▒▒██▀ ▀█
 ▒███   ▓██  ▀█ ██▒▒ ▓██░ ▒░▓██ ░▄█ ▒▒██░  ██▒▓██░ ██▓▒▒██▒▒▓█    ▄
 ▒▓█  ▄ ▓██▒  ▐▌██▒░ ▓██▓ ░ ▒██▀▀█▄  ▒██   ██░▒██▄█▓▒ ▒░██░▒▓▓▄ ▄██▒
@@ -46,7 +57,8 @@ export const siteConfig: SiteConfig = {
  ░ ░  ░░ ░░   ░ ▒░    ░      ░▒ ░ ▒░  ░ ▒ ▒░ ░▒ ░      ▒ ░  ░  ▒
    ░      ░   ░ ░   ░        ░░   ░ ░ ░ ░ ▒  ░░        ▒ ░░
    ░  ░         ░             ░         ░ ░            ░  ░ ░
-                                                        ░`,
+                                                        ░`
+  },
   homeSections: [
     {
       title: "TL;DR",

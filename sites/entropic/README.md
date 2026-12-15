@@ -29,10 +29,28 @@ The tree is organized by site responsibility.
 
 The main knobs are:
 
-    src/config/site.ts          home page text and links
+    src/config/site.ts          home page banner, text, and links
     src/config/volumes.ts       volume titles, sorting, and postscripts
     src/config/appearance.ts    colors, fonts, and text cell sizing
     src/config/effects.ts       glitch and particle behavior
+
+
+Home Banner
+-----------
+
+The banner at the top of the home page is the word in `homeBanner.text`
+(`src/config/site.ts`), drawn at build time in the FIGlet font "Bloody" by
+`src/modules/textmode/banner/render.ts`.  Change the word and rebuild, or save
+it with `pnpm dev` running, to get a new banner in the same style.
+
+Bloody itself has only letters, `!` and `.`, and draws upper and lower case
+the same.  The digits and `- ? :` are drawn for this site in
+`src/modules/textmode/banner/glyphs.ts`; add a character there to support it.
+Anything else, such as `@` or CJK, makes the build print a warning and fall
+back to `homeBanner.defaultArt`, the hand-tuned "entropic" banner.  That art is
+also used when `text` is empty or equal to `homeBanner.defaultText`.
+
+Long words make the banner wider.  Small screens scale it down to fit.
 
 
 Content
