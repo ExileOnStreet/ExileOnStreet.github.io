@@ -19,41 +19,44 @@ const links = [
 ---
 
 <header class="site-header">
-  <div class="site-header__start">
-    <details class="dropdown nav-compact" data-dropdown>
-      <summary class="icon-button" aria-label={s.menu}><Icon name="menu" /></summary>
-      <ul class="dropdown__panel nav-compact__panel">
-        {links.map((link) => <li><a href={link.href} aria-current={link.active ? "page" : undefined}>{link.label}</a></li>)}
-      </ul>
-    </details>
-    <nav class="nav-wide">
-      <ul>
-        {links.map((link) => <li><a href={link.href} aria-current={link.active ? "page" : undefined}>{link.label}</a></li>)}
-      </ul>
-    </nav>
-  </div>
+  <div class="site-header__inner container">
+    <div class="site-header__start">
+      <a href={site.homeUrl} class="icon-button" aria-label={s.mainSite} title={s.mainSite}><Icon name="home" /></a>
+      <details class="dropdown nav-compact" data-dropdown>
+        <summary class="icon-button" aria-label={s.menu}><Icon name="menu" /></summary>
+        <ul class="dropdown__panel nav-compact__panel">
+          {links.map((link) => <li><a href={link.href} aria-current={link.active ? "page" : undefined}>{link.label}</a></li>)}
+        </ul>
+      </details>
+      <nav class="nav-wide" aria-label={s.menu}>
+        <ul>
+          {links.map((link) => <li><a href={link.href} aria-current={link.active ? "page" : undefined}>{link.label}</a></li>)}
+        </ul>
+      </nav>
+    </div>
 
-  <div class="site-header__brand">
-    <a href={withBase(site.homeUrl)} class="site-header__logo" aria-label={site.title}><Logo /></a>
-    <a href={localeHref(locale, "/")} class="site-header__name">{site.title}</a>
-  </div>
+    <div class="site-header__brand">
+      <a href={withBase(site.homeUrl)} class="site-header__logo" aria-label={site.title}><Logo /></a>
+      <a href={localeHref(locale, "/")} class="site-header__name">{site.title}</a>
+    </div>
 
-  <div class="site-header__end">
-    <details class="dropdown" data-dropdown>
-      <summary class="icon-button" aria-label={s.language}><Icon name="globe" /></summary>
-      <ul class="dropdown__panel lang-panel">
-        {
-          locales.map((code) => (
-            <li>
-              <a href={localeHref(code, path)} hreflang={code} lang={code} aria-current={code === locale ? "true" : undefined}>
-                {localeNames[code]}
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-    </details>
-    <ThemeToggle label={s.theme} />
+    <div class="site-header__end">
+      <details class="dropdown" data-dropdown>
+        <summary class="icon-button" aria-label={s.language}><Icon name="globe" /></summary>
+        <ul class="dropdown__panel lang-panel">
+          {
+            locales.map((code) => (
+              <li>
+                <a href={localeHref(code, path)} hreflang={code} lang={code} aria-current={code === locale ? "true" : undefined}>
+                  {localeNames[code]}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </details>
+      <ThemeToggle label={s.theme} />
+    </div>
   </div>
 </header>
 

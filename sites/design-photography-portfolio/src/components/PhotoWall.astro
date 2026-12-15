@@ -22,7 +22,15 @@ const sizes =
 <div class:list={["wall", `wall--${variant}`]} id={id} data-photo-group>
   {
     photos.map((photo, i) => (
-      <a class="tile" href={`${photo.src}.webp`} data-photo data-src={photo.src} data-width={photo.width} data-height={photo.height}>
+      <a
+        class="tile"
+        href={`${photo.src}.webp`}
+        data-photo
+        data-src={photo.src}
+        data-width={photo.width}
+        data-height={photo.height}
+        data-album={photo.album}
+      >
         <Photo photo={photo} alt={photo.n ? s.photo(photo.album, photo.n) : photo.album} sizes={sizes} eager={i < 6} />
       </a>
     ))

@@ -5,7 +5,7 @@ import Lightbox from "@/components/Lightbox.astro";
 import PhotoWall from "@/components/PhotoWall.astro";
 import Layout from "@/layouts/Layout.astro";
 import { getAlbums, shuffle } from "@/lib/albums";
-import { localeStaticPaths, t, type Locale } from "@/i18n";
+import { localeHref, localeStaticPaths, t, type Locale } from "@/i18n";
 
 export const getStaticPaths = localeStaticPaths;
 
@@ -16,9 +16,20 @@ const photos = shuffle(albums.flatMap((album) => [album.cover, ...album.photos])
 ---
 
 <Layout title={s.nav.all}>
+  <div class="page-strip">
+    <div class="page-strip__title">
+      <span class="mono-index">00.</span>
+      <span class="page-strip__label">{s.contactSheet}</span>
+    </div>
+    <div class="page-strip__meta">
+      <span>{s.frames(photos.length)} &middot; {s.albumsCount(albums.length)}</span>
+      <a href={localeHref(locale, "/works/")} class="page-strip__link">{s.nav.works} &rarr;</a>
+    </div>
+  </div>
   <PhotoWall photos={photos} locale={locale} variant="home" id="wall" />
   <button type="button" class="shuffle-button" data-shuffle aria-label={s.shuffle}>
     <Icon name="shuffle" />
+    <span>{s.shuffleShort}</span>
   </button>
   <Lightbox locale={locale} />
   <FloatingButtons locale={locale} />
@@ -28,6 +39,7 @@ const photos = shuffle(albums.flatMap((album) => [album.cover, ...album.photos])
   const wall = document.getElementById("wall");
   const button = document.querySelector<HTMLButtonElement>("[data-shuffle]");
   if (wall && button) {
+    const icon = button.querySelector<SVGElement>("svg");
     let turns = 0;
     let last = 0;
     button.addEventListener("click", () => {
@@ -41,7 +53,7 @@ const photos = shuffle(albums.flatMap((album) => [album.cover, ...album.photos])
       }
       wall.append(...tiles);
       turns += 2;
-      button.style.rotate = `${turns * 360}deg`;
+      if (icon) icon.style.rotate = `${turns * 360}deg`;
     });
   }
 </script>

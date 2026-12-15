@@ -40,6 +40,12 @@ const canonical = Astro.site && !notFound ? new URL(Astro.url.pathname, Astro.si
     {canonical && <meta property="og:url" content={canonical} />}
     <link rel="icon" type="image/svg+xml" href={withBase("/favicon.svg")} />
     <link rel="sitemap" href={withBase("/sitemap-index.xml")} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400..700&family=Geist:wght@400..900&display=swap"
+      rel="stylesheet"
+    />
     <script is:inline>
       // Set the theme before first paint. "business" and "silk" are the values the previous site stored.
       (() => {
@@ -55,7 +61,7 @@ const canonical = Astro.site && !notFound ? new URL(Astro.url.pathname, Astro.si
   </head>
   <body>
     <Header locale={locale} path={path} />
-    <main>
+    <main class="site-main container">
       <slot />
     </main>
     <Footer locale={locale} />

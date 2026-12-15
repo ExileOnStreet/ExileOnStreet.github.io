@@ -10,15 +10,43 @@ export const getStaticPaths = localeStaticPaths;
 const { locale } = Astro.props as { locale: Locale };
 const s = t(locale);
 const albums = await getAlbums();
+const fmtMonth = (d?: Date) => (d ? `${d.getUTCFullYear()}.${String(d.getUTCMonth() + 1).padStart(2, "0")}` : "");
 ---
 
 <Layout title={s.nav.works}>
-  <div class="albums">
+  <header class="page-head">
+    <div class="swiss-bars" aria-hidden="true">
+      <span class="swiss-bars__1"></span>
+      <span class="swiss-bars__2"></span>
+      <span class="swiss-bars__3"></span>
+    </div>
+    <div class="page-head__row">
+      <h1 class="page-head__title">{s.nav.works}</h1>
+      <span class="page-head__meta">{s.albumsCount(albums.length)}</span>
+    </div>
+  </header>
+
+  <div class="albums-grid">
     {
       albums.map((album, i) => (
-        <a class="tile album-card" href={localeHref(locale, `/${album.id}/`)}>
-          <Photo photo={album.cover} alt="" sizes="(min-width: 1280px) 25vw, (min-width: 640px) 34vw, 50vw" eager={i < 4} />
-          <span class="album-card__name">{album.title}</span>
+        <a class="album-card" href={localeHref(locale, `/${album.id}/`)}>
+          <div class="album-card__head">
+            <span class="album-card__num">{String(i + 1).padStart(2, "0")}.</span>
+            <div class="album-card__meta">
+              <span class="album-card__title">{album.title}</span>
+              <span class="album-card__sub">
+                {fmtMonth(album.entry.data.date) && <span>{fmtMonth(album.entry.data.date)} &middot; </span>}
+                <span>{s.frames(album.photos.length)}</span>
+              </span>
+            </div>
+          </div>
+          <div class="album-card__media">
+            <Photo photo={album.cover} alt={album.title} sizes="(min-width: 768px) 50vw, 100vw" eager={i < 4} />
+          </div>
+          <div class="album-card__foot">
+            <span>{s.openAlbum}</span>
+            <span class="album-card__arrow" aria-hidden="true">&rarr;</span>
+          </div>
         </a>
       ))
     }

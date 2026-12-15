@@ -5,7 +5,7 @@ import Lightbox from "@/components/Lightbox.astro";
 import PhotoWall from "@/components/PhotoWall.astro";
 import Layout from "@/layouts/Layout.astro";
 import { getAlbums } from "@/lib/albums";
-import { localeHref, localeStaticPaths } from "@/i18n";
+import { localeHref, localeStaticPaths, t, type Locale } from "@/i18n";
 
 export async function getStaticPaths() {
   const albums = await getAlbums();
@@ -15,23 +15,60 @@ export async function getStaticPaths() {
       props: {
         ...props,
         album,
-        prev: albums[(i - 1 + albums.length) % albums.length].id,
-        next: albums[(i + 1) % albums.length].id,
+        index: i + 1,
+        total: albums.length,
+        prevAlbum: albums[(i - 1 + albums.length) % albums.length],
+        nextAlbum: albums[(i + 1) % albums.length],
       },
     })),
   );
 }
 
-const { locale, album, prev, next } = Astro.props;
+const { locale, album, index, total, prevAlbum, nextAlbum } = Astro.props;
+const s = t(locale as Locale);
 const { Content } = await render(album.entry);
+const dateStr = album.entry.data.date ? album.entry.data.date.toISOString().slice(0, 10) : "";
+const prevHref = localeHref(locale, `/${prevAlbum.id}/`);
+const nextHref = localeHref(locale, `/${nextAlbum.id}/`);
 ---
 
 <Layout title={album.title}>
-  <article class="album-text">
-    <Content />
-  </article>
-  <hr class="divider" />
+  <header class="album-head">
+    <div class="album-head__meta">
+      <a href={localeHref(locale, "/works/")} class="album-head__back">&larr; {s.allAlbums}</a>
+      <div class="album-head__stats">
+        <span>{String(index).padStart(2, "0")} / {String(total).padStart(2, "0")}</span>
+        {dateStr && <span>{dateStr}</span>}
+        <span>{s.frames(album.photos.length)}</span>
+      </div>
+    </div>
+    <div class="album-head__body">
+      <h1 class="album-head__title">{album.title}</h1>
+      <div class="album-desc">
+        <Content />
+      </div>
+    </div>
+    <div class="swiss-bars" aria-hidden="true">
+      <span class="swiss-bars__1"></span>
+      <span class="swiss-bars__2"></span>
+      <span class="swiss-bars__3"></span>
+    </div>
+  </header>
+
   <PhotoWall photos={album.photos} locale={locale} variant="album" />
+
+  <nav class="album-pager" aria-label={s.nav.works}>
+    <a href={prevHref} class="album-pager__link album-pager__link--prev">
+      <span class="album-pager__dir">&larr; {s.album.prev}</span>
+      <span class="album-pager__title">{prevAlbum.title}</span>
+    </a>
+    <a href={localeHref(locale, "/works/")} class="album-pager__all">{s.allAlbums}</a>
+    <a href={nextHref} class="album-pager__link album-pager__link--next">
+      <span class="album-pager__dir">{s.album.next} &rarr;</span>
+      <span class="album-pager__title">{nextAlbum.title}</span>
+    </a>
+  </nav>
+
   <Lightbox locale={locale} />
-  <FloatingButtons locale={locale} prev={localeHref(locale, `/${prev}/`)} next={localeHref(locale, `/${next}/`)} />
+  <FloatingButtons locale={locale} prev={prevHref} next={nextHref} />
 </Layout>

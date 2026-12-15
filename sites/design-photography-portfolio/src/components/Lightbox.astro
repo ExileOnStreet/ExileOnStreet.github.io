@@ -7,18 +7,23 @@ const s = t(Astro.props.locale);
 ---
 
 <dialog class="lightbox" data-lightbox>
-  <picture>
-    <source type="image/avif" />
-    <img alt="" />
-  </picture>
+  <div class="lightbox__bar">
+    <span class="lightbox__meta" data-lightbox-meta></span>
+    <button type="button" class="lightbox__button lightbox__close" data-close aria-label={s.lightbox.close}>
+      <Icon name="close" />
+    </button>
+  </div>
+  <div class="lightbox__stage" data-lightbox-stage>
+    <picture>
+      <source type="image/avif" />
+      <img alt="" />
+    </picture>
+  </div>
   <button type="button" class="lightbox__button lightbox__prev" data-step="-1" aria-label={s.lightbox.prev}>
     <Icon name="chevron-left" />
   </button>
   <button type="button" class="lightbox__button lightbox__next" data-step="1" aria-label={s.lightbox.next}>
     <Icon name="chevron-right" />
-  </button>
-  <button type="button" class="lightbox__button lightbox__close" data-close aria-label={s.lightbox.close}>
-    <Icon name="close" />
   </button>
 </dialog>
 
@@ -29,6 +34,8 @@ const s = t(Astro.props.locale);
   if (dialog) {
     const img = dialog.querySelector("img")!;
     const source = dialog.querySelector("source")!;
+    const meta = dialog.querySelector<HTMLElement>("[data-lightbox-meta]");
+    const stage = dialog.querySelector<HTMLElement>("[data-lightbox-stage]");
     let items: HTMLElement[] = [];
     let index = 0;
 
@@ -44,6 +51,12 @@ const s = t(Astro.props.locale);
       img.width = Number(item.dataset.width);
       img.height = Number(item.dataset.height);
       img.alt = item.querySelector("img")?.alt ?? "";
+      if (meta) {
+        const current = String(index + 1).padStart(2, "0");
+        const total = String(items.length).padStart(2, "0");
+        const album = item.dataset.album;
+        meta.textContent = album ? `${current} / ${total} · ${album}` : `${current} / ${total}`;
+      }
       preload(items[(index + 1) % items.length]);
       preload(items[(index - 1 + items.length) % items.length]);
     };
@@ -61,7 +74,7 @@ const s = t(Astro.props.locale);
       const target = event.target as Element;
       const step = target.closest<HTMLElement>("[data-step]");
       if (step) show(index + Number(step.dataset.step));
-      else if (target === dialog || target.closest("[data-close]")) dialog.close();
+      else if (target === dialog || target === stage || target.closest("[data-close]")) dialog.close();
     });
 
     dialog.addEventListener("keydown", (event) => {

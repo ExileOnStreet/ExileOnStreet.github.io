@@ -15,8 +15,21 @@ const links = [
 ---
 
 <footer class="site-footer">
-  <p>&copy; {new Date().getFullYear()} <a href={withBase(site.homeUrl)}>{site.author}.</a> {s.rights}</p>
-  <nav>
-    {links.map((link) => <a href={link.href}>{link.label}</a>)}
-  </nav>
+  <div class="container">
+    <div class="swiss-bars swiss-bars--footer" aria-hidden="true">
+      <span class="swiss-bars__1"></span>
+      <span class="swiss-bars__2"></span>
+      <span class="swiss-bars__3"></span>
+    </div>
+    <div class="site-footer__row">
+      <p class="site-footer__copy">
+        <span>&copy; {new Date().getFullYear()}</span>
+        <a href={withBase(site.homeUrl)} class="site-footer__author">{site.author}</a>
+        <span class="site-footer__rights">{s.rights}</span>
+      </p>
+      <nav aria-label={s.menu}>
+        {links.map((link) => <a href={link.href}>{link.label}</a>)}
+      </nav>
+    </div>
+  </div>
 </footer>

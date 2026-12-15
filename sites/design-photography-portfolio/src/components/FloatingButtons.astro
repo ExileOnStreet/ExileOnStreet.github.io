@@ -1,6 +1,5 @@
 ---
 import Icon from "./Icon.astro";
-import ThemeToggle from "./ThemeToggle.astro";
 import { t, type Locale } from "@/i18n";
 
 type Props = {
@@ -15,24 +14,20 @@ const s = t(locale);
 <div class="float-buttons">
   {
     prev && (
-      <a href={prev} class="float-button float-button--labelled" aria-label={s.album.prev}>
+      <a href={prev} class="float-button" aria-label={s.album.prev} title={s.album.prev}>
         <Icon name="arrow-left" />
-        <span>{s.album.prev}</span>
       </a>
     )
   }
   {
     next && (
-      <a href={next} class="float-button float-button--labelled" aria-label={s.album.next}>
+      <a href={next} class="float-button" aria-label={s.album.next} title={s.album.next}>
         <Icon name="arrow-right" />
-        <span>{s.album.next}</span>
       </a>
     )
   }
-  <ThemeToggle label={s.theme} class="float-button" />
-  <button type="button" class="float-button float-button--labelled float-button--top" data-to-top aria-label={s.top} hidden>
+  <button type="button" class="float-button" data-to-top aria-label={s.top} title={s.top} hidden>
     <Icon name="arrow-up" />
-    <span>{s.top}</span>
   </button>
 </div>
 
