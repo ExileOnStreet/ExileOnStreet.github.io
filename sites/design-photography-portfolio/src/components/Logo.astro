@@ -1,0 +1,14 @@
+---
+// A viewfinder: four frame corners around a dot. `public/favicon.svg` is the same drawing.
+const { class: className } = Astro.props;
+---
+
+<svg class:list={["logo", className]} viewBox="0 0 48 48" fill="none" aria-hidden="true">
+  <path
+    d="M6 17V6h11M31 6h11v11M42 31v11H31M17 42H6V31"
+    stroke="currentColor"
+    stroke-width="4"
+    stroke-linecap="square"
+    stroke-linejoin="miter"></path>
+  <circle cx="24" cy="24" r="5.5" fill="var(--accent, #c84b28)"></circle>
+</svg>

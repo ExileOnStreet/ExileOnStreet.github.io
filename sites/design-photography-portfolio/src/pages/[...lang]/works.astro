@@ -1,0 +1,52 @@
+---
+import FloatingButtons from "@/components/FloatingButtons.astro";
+import Photo from "@/components/Photo.astro";
+import SwissBars from "@/components/SwissBars.astro";
+import Layout from "@/layouts/Layout.astro";
+import { getAlbums } from "@/lib/albums";
+import { localeHref, localeStaticPaths, t, type Locale } from "@/i18n";
+
+export const getStaticPaths = localeStaticPaths;
+
+const { locale } = Astro.props as { locale: Locale };
+const s = t(locale);
+const albums = await getAlbums();
+const fmtMonth = (d?: Date) => (d ? `${d.getUTCFullYear()}.${String(d.getUTCMonth() + 1).padStart(2, "0")}` : "");
+---
+
+<Layout title={s.nav.works}>
+  <header class="page-head">
+    <SwissBars />
+    <div class="page-head__row">
+      <h1 class="page-head__title">{s.nav.works}</h1>
+      <span class="page-head__meta">{s.albumsCount(albums.length)}</span>
+    </div>
+  </header>
+
+  <div class="albums-grid">
+    {
+      albums.map((album, i) => (
+        <a class="album-card" href={localeHref(locale, `/${album.id}/`)}>
+          <div class="album-card__head">
+            <span class="album-card__num">{String(i + 1).padStart(2, "0")}.</span>
+            <div class="album-card__meta">
+              <span class="album-card__title">{album.title}</span>
+              <span class="album-card__sub">
+                {fmtMonth(album.entry.data.date) && <span>{fmtMonth(album.entry.data.date)} &middot; </span>}
+                <span>{s.frames(album.photos.length)}</span>
+              </span>
+            </div>
+          </div>
+          <div class="album-card__media">
+            <Photo photo={album.cover} alt="" sizes="(min-width: 768px) 50vw, 100vw" eager={i < 4} />
+          </div>
+          <div class="album-card__foot">
+            <span>{s.openAlbum}</span>
+            <span class="album-card__arrow" aria-hidden="true">&rarr;</span>
+          </div>
+        </a>
+      ))
+    }
+  </div>
+  <FloatingButtons locale={locale} />
+</Layout>

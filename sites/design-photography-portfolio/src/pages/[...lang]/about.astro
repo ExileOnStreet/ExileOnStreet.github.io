@@ -1,0 +1,36 @@
+---
+import { getEntry, render } from "astro:content";
+import FloatingButtons from "@/components/FloatingButtons.astro";
+import SwissBars from "@/components/SwissBars.astro";
+import Layout from "@/layouts/Layout.astro";
+import { getAlbums } from "@/lib/albums";
+import { localeStaticPaths, t, type Locale } from "@/i18n";
+
+export const getStaticPaths = localeStaticPaths;
+
+const { locale } = Astro.props as { locale: Locale };
+const s = t(locale);
+const page = await getEntry("pages", `about_${locale}`);
+if (!page) throw new Error(`src/data/pages/about_${locale}.md is missing.`);
+const { Content } = await render(page);
+const albums = await getAlbums();
+const totalFrames = albums.reduce((sum, a) => sum + a.photos.length, 0);
+---
+
+<Layout title={s.nav.about}>
+  <section class="about-layout">
+    <header class="about-layout__side">
+      <SwissBars />
+      <h1 class="about-layout__title">{s.nav.about}</h1>
+      <p class="about-layout__stats">
+        <span>{s.albumsCount(albums.length)}</span>
+        <span>&middot;</span>
+        <span>{s.frames(totalFrames)}</span>
+      </p>
+    </header>
+    <article class="prose">
+      <Content />
+    </article>
+  </section>
+  <FloatingButtons locale={locale} />
+</Layout>

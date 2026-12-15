@@ -6,6 +6,9 @@ dist/
 site/
 package_alalyze.html
 
+# Original photos, before scripts/add-photos.mjs (design-photography-portfolio)
+source-image/
+
 # Dependencies
 node_modules/
 .pnpm-store/

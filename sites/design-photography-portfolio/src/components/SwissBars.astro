@@ -1,0 +1,10 @@
+---
+type Props = { class?: string };
+const { class: className } = Astro.props;
+---
+
+<div class:list={["swiss-bars", className]} aria-hidden="true">
+  <span class="swiss-bars__1"></span>
+  <span class="swiss-bars__2"></span>
+  <span class="swiss-bars__3"></span>
+</div>

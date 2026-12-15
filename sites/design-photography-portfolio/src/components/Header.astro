@@ -1,0 +1,76 @@
+---
+import Icon from "./Icon.astro";
+import Logo from "./Logo.astro";
+import ThemeToggle from "./ThemeToggle.astro";
+import { localeHref, localeNames, locales, t, type Locale } from "@/i18n";
+import { site } from "@/site";
+
+type Props = { locale: Locale; path: string };
+const { locale, path } = Astro.props;
+const s = t(locale);
+
+const links = [
+  { label: s.nav.all, href: localeHref(locale, "/"), active: path === "/" },
+  { label: s.nav.works, href: localeHref(locale, "/works/"), active: /^\/works\/?$/.test(path) },
+  { label: s.nav.about, href: localeHref(locale, "/about/"), active: /^\/about\/?$/.test(path) },
+  ...(site.email ? [{ label: s.nav.contact, href: `mailto:${site.email}`, active: false }] : []),
+];
+---
+
+<header class="site-header">
+  <div class="site-header__inner container">
+    <div class="site-header__start">
+      <a href={site.mainSiteUrl} class="icon-button" aria-label={s.mainSite} title={s.mainSite}><Icon name="home" /></a>
+      <details class="dropdown nav-compact" data-dropdown>
+        <summary class="icon-button" aria-label={s.menu}><Icon name="menu" /></summary>
+        <ul class="dropdown__panel nav-compact__panel">
+          {links.map((link) => <li><a href={link.href} aria-current={link.active ? "page" : undefined}>{link.label}</a></li>)}
+        </ul>
+      </details>
+      <nav class="nav-wide" aria-label={s.menu}>
+        <ul>
+          {links.map((link) => <li><a href={link.href} aria-current={link.active ? "page" : undefined}>{link.label}</a></li>)}
+        </ul>
+      </nav>
+    </div>
+
+    <div class="site-header__brand">
+      <a href={localeHref(locale, "/")} class="site-header__logo" aria-label={site.title}><Logo /></a>
+      <a href={localeHref(locale, "/")} class="site-header__name">{site.title}</a>
+    </div>
+
+    <div class="site-header__end">
+      <details class="dropdown" data-dropdown>
+        <summary class="icon-button" aria-label={s.language}><Icon name="globe" /></summary>
+        <ul class="dropdown__panel lang-panel">
+          {
+            locales.map((code) => (
+              <li>
+                <a href={localeHref(code, path)} hreflang={code} lang={code} aria-current={code === locale ? "true" : undefined}>
+                  {localeNames[code]}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </details>
+      <ThemeToggle label={s.theme} />
+    </div>
+  </div>
+</header>
+
+<script>
+  // Close open dropdowns on an outside click or Escape.
+  document.addEventListener("click", (event) => {
+    for (const menu of document.querySelectorAll<HTMLDetailsElement>("details[data-dropdown][open]")) {
+      if (!menu.contains(event.target as Node)) menu.open = false;
+    }
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape") return;
+    for (const menu of document.querySelectorAll<HTMLDetailsElement>("details[data-dropdown][open]")) {
+      menu.open = false;
+      menu.querySelector("summary")?.focus();
+    }
+  });
+</script>

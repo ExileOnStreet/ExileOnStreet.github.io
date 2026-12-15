@@ -1,0 +1,66 @@
+---
+import { Font } from "astro:assets";
+import Footer from "@/components/Footer.astro";
+import Header from "@/components/Header.astro";
+import { htmlLang, localeHref, locales, parsePath, t } from "@/i18n";
+import { site } from "@/site";
+import { withBase } from "@/utils/withBase";
+import "@/styles/global.css";
+
+type Props = { title?: string; description?: string; notFound?: boolean };
+const { title, description, notFound = false } = Astro.props;
+const parsed = parsePath(Astro.url.pathname);
+const locale = parsed.locale;
+// The 404 page has no counterpart in other languages, so its language menu points to their home pages.
+const path = notFound ? "/" : parsed.path;
+const s = t(locale);
+const fullTitle = title ? `${title} | ${site.title}` : site.title;
+const summary = description ?? s.description;
+const canonical = Astro.site && !notFound ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+---
+
+<!doctype html>
+<html lang={htmlLang[locale]} data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={summary} />
+    <meta name="author" content={site.author} />
+    {canonical && <link rel="canonical" href={canonical} />}
+    {notFound && <meta name="robots" content="noindex" />}
+    {
+      canonical &&
+      locales.map((code) => (
+        <link rel="alternate" hreflang={htmlLang[code]} href={Astro.site ? new URL(localeHref(code, path), Astro.site).href : localeHref(code, path)} />
+      ))
+    }
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={summary} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    <link rel="icon" type="image/svg+xml" href={withBase("/favicon.svg")} />
+    <link rel="sitemap" href={withBase("/sitemap-index.xml")} />
+    <Font cssVariable="--font-sans" preload />
+    <Font cssVariable="--font-mono" />
+    <script is:inline>
+      // Set the theme before first paint. "business" and "silk" are the values the previous site stored.
+      (() => {
+        let theme = localStorage.getItem("theme");
+        if (theme === "business") theme = "dark";
+        if (theme === "silk") theme = "light";
+        if (theme !== "dark" && theme !== "light") {
+          theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        }
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script>
+  </head>
+  <body>
+    <Header locale={locale} path={path} />
+    <main class="site-main container">
+      <slot />
+    </main>
+    <Footer locale={locale} />
+  </body>
+</html>

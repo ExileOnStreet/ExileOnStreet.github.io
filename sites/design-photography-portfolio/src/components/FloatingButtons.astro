@@ -1,0 +1,42 @@
+---
+import Icon from "./Icon.astro";
+import { t, type Locale } from "@/i18n";
+
+type Props = {
+  locale: Locale;
+  prev?: string;
+  next?: string;
+};
+const { locale, prev, next } = Astro.props;
+const s = t(locale);
+---
+
+<div class="float-buttons">
+  {
+    prev && (
+      <a href={prev} class="float-button" aria-label={s.album.prev} title={s.album.prev}>
+        <Icon name="arrow-left" />
+      </a>
+    )
+  }
+  {
+    next && (
+      <a href={next} class="float-button" aria-label={s.album.next} title={s.album.next}>
+        <Icon name="arrow-right" />
+      </a>
+    )
+  }
+  <button type="button" class="float-button" data-to-top aria-label={s.top} title={s.top} hidden>
+    <Icon name="arrow-up" />
+  </button>
+</div>
+
+<script>
+  const top = document.querySelector<HTMLButtonElement>("[data-to-top]");
+  if (top) {
+    const update = () => (top.hidden = window.scrollY <= 200);
+    window.addEventListener("scroll", update, { passive: true });
+    update();
+    top.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+  }
+</script>
