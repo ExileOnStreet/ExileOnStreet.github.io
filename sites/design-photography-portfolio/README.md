@@ -2,10 +2,15 @@
 
 The visual log of <https://exileonstreet.github.io>, served at `/design-photography-portfolio/`.
 
-- `/` shows every photo in one wall, near-grayscale until hovered, in a random order; the round
-  button at the bottom reshuffles it.
-- `/works/` shows one cover per album, and `/<album>/` shows that album's text and photos.
-- Clicking a photo opens it full screen; arrow keys or swipes step through the wall it belongs to.
+- `/` is the contact sheet: every album's photos in one wall, near-grayscale until hovered, in a
+  random order. The Shuffle button at the bottom reshuffles it. Album covers aren't on this wall.
+- `/works/` lists the albums as numbered cards, each with its cover cropped to 3:2, and
+  `/<album>/` shows that album's text and photos.
+- Clicking a photo opens it full screen, with its position and album in the top bar; arrow keys or
+  swipes step through the wall it belongs to.
+- The look is editorial: Geist and Geist Mono (self-hosted through Astro's `fonts` setting in
+  `astro.config.mjs`), square buttons with an offset shadow, striped rules (`SwissBars.astro`), an
+  orange accent and a faint paper grain. Colours and layout are in `src/styles/global.css`.
 - Simplified Chinese is the default language at `/`; Traditional Chinese, English and Japanese are
   under `/zh-hant/`, `/en/` and `/ja/`. Interface strings are in `src/i18n.ts`.
 
@@ -17,7 +22,8 @@ The four albums named `placeholder-*` are generated stand-ins, not photographs.
   folder, `/images/works/<album>`), an optional `title` (the file name otherwise) and an optional
   `date` (albums are listed newest first). The body is shown above the album's photos.
 - `public/images/works/<album>/`: every image as `<name>.webp` and `<name>.avif`, plus smaller
-  `<name>-sm.webp` and `<name>-sm.avif` copies used by the walls. `main` is the album cover.
+  `<name>-sm.webp` and `<name>-sm.avif` copies used by the walls. `main` is the album cover, shown
+  only on `/works/`; frame counts don't include it.
 - `src/data/imageInfo.json`: each image's width and height, by album, so the walls lay out before
   the images load. The album's photos are shown in this order.
 - `src/data/pages/about_<locale>.md`: the About page, one file per language.

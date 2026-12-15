@@ -31,7 +31,7 @@ const sizes =
         data-height={photo.height}
         data-album={photo.album}
       >
-        <Photo photo={photo} alt={photo.n ? s.photo(photo.album, photo.n) : photo.album} sizes={sizes} eager={i < 6} />
+        <Photo photo={photo} alt={s.photo(photo.album, photo.n)} sizes={sizes} eager={i < 6} />
       </a>
     ))
   }

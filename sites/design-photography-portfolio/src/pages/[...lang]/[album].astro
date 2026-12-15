@@ -3,6 +3,7 @@ import { render } from "astro:content";
 import FloatingButtons from "@/components/FloatingButtons.astro";
 import Lightbox from "@/components/Lightbox.astro";
 import PhotoWall from "@/components/PhotoWall.astro";
+import SwissBars from "@/components/SwissBars.astro";
 import Layout from "@/layouts/Layout.astro";
 import { getAlbums } from "@/lib/albums";
 import { localeHref, localeStaticPaths, t, type Locale } from "@/i18n";
@@ -48,11 +49,7 @@ const nextHref = localeHref(locale, `/${nextAlbum.id}/`);
         <Content />
       </div>
     </div>
-    <div class="swiss-bars" aria-hidden="true">
-      <span class="swiss-bars__1"></span>
-      <span class="swiss-bars__2"></span>
-      <span class="swiss-bars__3"></span>
-    </div>
+    <SwissBars />
   </header>
 
   <PhotoWall photos={album.photos} locale={locale} variant="album" />

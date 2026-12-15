@@ -4,7 +4,6 @@ import Logo from "./Logo.astro";
 import ThemeToggle from "./ThemeToggle.astro";
 import { localeHref, localeNames, locales, t, type Locale } from "@/i18n";
 import { site } from "@/site";
-import { withBase } from "@/utils/withBase";
 
 type Props = { locale: Locale; path: string };
 const { locale, path } = Astro.props;
@@ -21,7 +20,7 @@ const links = [
 <header class="site-header">
   <div class="site-header__inner container">
     <div class="site-header__start">
-      <a href={site.homeUrl} class="icon-button" aria-label={s.mainSite} title={s.mainSite}><Icon name="home" /></a>
+      <a href={site.mainSiteUrl} class="icon-button" aria-label={s.mainSite} title={s.mainSite}><Icon name="home" /></a>
       <details class="dropdown nav-compact" data-dropdown>
         <summary class="icon-button" aria-label={s.menu}><Icon name="menu" /></summary>
         <ul class="dropdown__panel nav-compact__panel">
@@ -36,7 +35,7 @@ const links = [
     </div>
 
     <div class="site-header__brand">
-      <a href={withBase(site.homeUrl)} class="site-header__logo" aria-label={site.title}><Logo /></a>
+      <a href={localeHref(locale, "/")} class="site-header__logo" aria-label={site.title}><Logo /></a>
       <a href={localeHref(locale, "/")} class="site-header__name">{site.title}</a>
     </div>
 

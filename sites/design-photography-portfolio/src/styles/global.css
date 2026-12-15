@@ -1,6 +1,5 @@
+/* --font-sans and --font-mono are defined by the `fonts` setting in astro.config.mjs. */
 :root {
-  --font-sans: "Geist", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --max-w: 1440px;
   --gutter: 16px;
   --gap: 6px;
@@ -941,6 +940,11 @@ button {
   background: rgb(18 18 16 / 0.92);
 }
 
+/* The backdrop stops short of the reserved scrollbar gutter, so paint the gutter in the same colour. */
+html:has(.lightbox[open]) {
+  background: color-mix(in srgb, rgb(18 18 16) 92%, var(--bg));
+}
+
 .lightbox__bar {
   display: flex;
   align-items: center;
@@ -958,6 +962,7 @@ button {
 
 .lightbox__stage {
   display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
   place-items: center;
   min-height: 0;
   padding: 8px 64px 28px;
@@ -968,6 +973,7 @@ button {
 }
 
 .lightbox img {
+  grid-area: 1 / 1;
   width: auto;
   height: auto;
   max-width: 100%;

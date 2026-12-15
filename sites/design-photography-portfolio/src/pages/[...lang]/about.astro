@@ -1,6 +1,7 @@
 ---
 import { getEntry, render } from "astro:content";
 import FloatingButtons from "@/components/FloatingButtons.astro";
+import SwissBars from "@/components/SwissBars.astro";
 import Layout from "@/layouts/Layout.astro";
 import { getAlbums } from "@/lib/albums";
 import { localeStaticPaths, t, type Locale } from "@/i18n";
@@ -13,17 +14,13 @@ const page = await getEntry("pages", `about_${locale}`);
 if (!page) throw new Error(`src/data/pages/about_${locale}.md is missing.`);
 const { Content } = await render(page);
 const albums = await getAlbums();
-const totalFrames = albums.reduce((sum, a) => sum + a.photos.length + 1, 0);
+const totalFrames = albums.reduce((sum, a) => sum + a.photos.length, 0);
 ---
 
 <Layout title={s.nav.about}>
   <section class="about-layout">
     <header class="about-layout__side">
-      <div class="swiss-bars" aria-hidden="true">
-        <span class="swiss-bars__1"></span>
-        <span class="swiss-bars__2"></span>
-        <span class="swiss-bars__3"></span>
-      </div>
+      <SwissBars />
       <h1 class="about-layout__title">{s.nav.about}</h1>
       <p class="about-layout__stats">
         <span>{s.albumsCount(albums.length)}</span>
