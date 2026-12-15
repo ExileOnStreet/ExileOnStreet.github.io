@@ -1,6 +1,7 @@
 ---
 import PreBlock from "../textmode/PreBlock.astro";
 import { siteConfig, type HomeItem, type HomeSection } from "../../config";
+import { renderBanner } from "../../modules/textmode/banner/render";
 import type { Volume } from "../../modules/volumes/model";
 import { escapeHtml, externalLink, link, textHtml } from "../../modules/textmode/core/html";
 import { cellWidth, wrapWordsCells } from "../../modules/textmode/core/layout";
@@ -11,7 +12,7 @@ type Props = {
 };
 
 const volumes = Astro.props.volumes;
-const asciiText = siteConfig.homeAsciiArt;
+const asciiText = renderBanner(siteConfig.homeBanner);
 const homeLineWidth = Math.max(...asciiText.split("\n").map(cellWidth));
 const homeLines = siteConfig.homeSections.flatMap((section) => renderHomeSection(section, volumes));
 const homeText = `${homeLines.join("\n")}\n`;

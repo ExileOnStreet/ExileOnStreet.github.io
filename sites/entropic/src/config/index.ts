@@ -8,7 +8,7 @@ export type {
   ParticleContextConfig
 } from "./effects";
 export { effectsConfig } from "./effects";
-export type { HomeItem, HomeSection, SiteConfig } from "./site";
+export type { HomeBanner, HomeItem, HomeSection, SiteConfig } from "./site";
 export { siteConfig } from "./site";
 export type { TextmodeConfig } from "./textmode";
 export { textmodeConfig } from "./textmode";
