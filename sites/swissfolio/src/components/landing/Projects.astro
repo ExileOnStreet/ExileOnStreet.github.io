@@ -1,31 +1,14 @@
 ---
-// Define the array of projects directly in the frontmatter script.
-const otherprojects = [
+// `url` is optional; projects without one are shown without a link.
+const otherprojects: { title: string; description: string; url?: string }[] = [
   {
-    url: "https://www.lexingtonthemes.com/",
-    title: "Lexington Themes",
-    description:
-      "Premium themes and UI Kits For designers, developers, businesses, and personal use — Beautifully crafted with Astro.js, and Tailwind CSS — Simple & easy to customize.",
+    title: "Placeholder project",
+    description: "Replace with something you are working on now.",
   },
   {
-    url: "https://www.oxbowui.com/",
-    title: "Oxbow UI",
-    description:
-      "Free and premium components, elements and layouts Beautifully crafted with Tailwind CSS — Simple & easy to customise.",
+    title: "Placeholder project",
+    description: "Replace with another current project, or remove this entry.",
   },
-  {
-    url: "https://www.colorsandfonts.com/",
-    title: "Colors & Fonts",
-    description:
-      "Color and typography resources and inspiration for Web Developers and Digital Designers.",
-  },
-  {
-    url: "https://www.svgdoodles.com/",
-    title: "SVG Doodles",
-    description:
-      "A free collection of 208 super duper SVG doodles for your creative projects.",
-  },
-  // Add more projects as needed...
 ];
 
 // Function to calculate `data-aos-duration` based on index
@@ -59,25 +42,28 @@ function calculateAosDuration(index) {
       role="list"
     >
       {
-        otherprojects.map((project, index) => (
-          <li
-            class="flow-root h-full "
-            data-aos="fade-up"
-            data-aos-duration={calculateAosDuration(index)}
-          >
-            <a href={project.url}>
-              <div class="h-full flex flex-col justify-between">
-                <div>
-                  <p class="group-hover:text-secondary/70 text-secondary text-9xl font-black lg:rotate-90 xl:-translate-x-32 lg:-translate-x-20 lg:mb-8 xl:mb-0  lg:pb-8">
-                    0{index + 1}.
-                  </p>
-                  <p class="italic shrink-0">{project.title}</p>
-                  <p class="text-xl  mt-3 indent-9">{project.description}</p>
+        otherprojects.map((project, index) => {
+          const Tag = project.url ? "a" : "div";
+          return (
+            <li
+              class="flow-root h-full "
+              data-aos="fade-up"
+              data-aos-duration={calculateAosDuration(index)}
+            >
+              <Tag href={project.url}>
+                <div class="h-full flex flex-col justify-between">
+                  <div>
+                    <p class="group-hover:text-secondary/70 text-secondary text-9xl font-black lg:rotate-90 xl:-translate-x-32 lg:-translate-x-20 lg:mb-8 xl:mb-0  lg:pb-8">
+                      0{index + 1}.
+                    </p>
+                    <p class="italic shrink-0">{project.title}</p>
+                    <p class="text-xl  mt-3 indent-9">{project.description}</p>
+                  </div>
                 </div>
-              </div>
-            </a>
-          </li>
-        ))
+              </Tag>
+            </li>
+          );
+        })
       }
     </ul>
   </div>

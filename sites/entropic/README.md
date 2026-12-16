@@ -60,6 +60,11 @@ Articles are `.phile` files under:
 
     src/content/philes/volume-*/**/*.phile
 
+The template's sample philes were removed, so this folder doesn't exist until
+the first phile is added, for example `src/content/philes/volume-0/first.phile`.
+Volume titles and postscripts in `src/config/volumes.ts` are still the
+template's.
+
 A phile is a frontmatter block followed by plain text.
 
 Required fields:
