@@ -14,7 +14,13 @@ export function phileLoader(base = "./src/content/philes"): Loader {
     load: async (context) => {
       const baseDir = path.resolve(fileURLToPath(context.config.root), base);
       const untouched = new Set(context.store.keys());
-      const files = await listPhiles(baseDir);
+      const files = await listPhiles(baseDir).catch((error: NodeJS.ErrnoException) => {
+        // Git doesn't keep empty folders, so a site with no philes yet has no base folder.
+        if (error.code === "ENOENT") {
+          return [];
+        }
+        throw error;
+      });
 
       await Promise.all(files.map((filePath) => syncPhile(context, baseDir, filePath, untouched)));
 
