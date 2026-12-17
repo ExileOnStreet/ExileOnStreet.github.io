@@ -38,7 +38,7 @@
     "id": "swissfolio",
     "dir": "sites/swissfolio",
     "mount": "swissfolio",
-    "label": "Swissfolio",
+    "label": "Now",
     "packageManager": "npm"
   }
 ]
