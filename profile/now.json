@@ -1,0 +1,22 @@
+{
+  "updated": "2026-12-17",
+  "focus": "Placeholder: one or two sentences on what you are focused on right now.",
+  "goals": [
+    "Placeholder: a goal for the next few months.",
+    "Placeholder: another goal, or remove this line."
+  ],
+  "projects": [
+    {
+      "title": "Placeholder project",
+      "text": "Replace with something you are working on now. Add a \"url\" to link it."
+    },
+    {
+      "title": "Placeholder project",
+      "text": "Replace with another current project, or remove this entry."
+    }
+  ],
+  "featured": {
+    "title": "Placeholder: a paper, talk or post worth pointing to",
+    "url": "https://example.com"
+  }
+}

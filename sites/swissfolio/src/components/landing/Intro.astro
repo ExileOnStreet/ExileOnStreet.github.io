@@ -1,5 +1,6 @@
 ---
 import profile from "@profile";
+import { now } from "../../lib/now";
 ---
 <section class="bg-primary">
   <div class="px-8 2xl:max-w-7xl mx-auto py-6">
@@ -9,7 +10,7 @@ import profile from "@profile";
         data-aos="fade-up"
         data-aos-duration="2000"
       >
-        Placeholder: what you are focused on right now, in a sentence or two.
+        {now.focus}
       </p>
       {profile.email && (
         <p
@@ -20,20 +21,20 @@ import profile from "@profile";
           <a href={`mailto:${profile.email}`}>{profile.email}</a>
         </p>
       )}
-      <p
-        class="lg:col-start-4 leading-relaxed"
-        data-aos="fade-up"
-        data-aos-duration="2500"
-      >
-        Placeholder: a short note on your current goals.
-      </p>
-      <p
-        class="lg:col-start-4 leading-relaxed"
-        data-aos="fade-up"
-        data-aos-duration="3000"
-      >
-        Placeholder: what you are reading, building or learning at the moment.
-      </p>
+      {now.goals.length > 0 && (
+        <div
+          class="lg:col-start-4 leading-relaxed"
+          data-aos="fade-up"
+          data-aos-duration="2500"
+        >
+          <h3 class="text-xs font-medium">
+            <span>Current</span> <span class="font-bold">goals</span>
+          </h3>
+          <ul class="mt-3 space-y-3">
+            {now.goals.map((goal) => <li>{goal}</li>)}
+          </ul>
+        </div>
+      )}
     </div>
   </div>
 </section>

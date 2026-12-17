@@ -16,6 +16,7 @@
     "paths": {
       "@/*": ["src/*"],
       "@profile": ["../../profile/profile.json"],
+      "@now": ["../../profile/now.json"],
       "@sites": ["../../sites.json"]
     }
   }
