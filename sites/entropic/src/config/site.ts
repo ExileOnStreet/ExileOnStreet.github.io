@@ -21,9 +21,12 @@ export type HomeSection = {
 };
 
 export type HomeBanner = {
-  /** Drawn in FIGlet's "Bloody" font at build time: letters, digits, spaces and `! . - ? :`; case doesn't matter. */
-  text: string;
-  /** Shown instead when `text` matches `defaultText`, is empty, or has characters the font can't draw. */
+  /**
+   * Typed and erased in turn, in this order; a single word stays still. Drawn in FIGlet's "Bloody" font at build
+   * time: letters, digits, spaces and `! . - ? :`; case doesn't matter. Words it can't draw are skipped.
+   */
+  words: string[];
+  /** A word matching `defaultText` uses `defaultArt`, which is also the banner when no word can be drawn. */
   defaultText: string;
   defaultArt: string;
 };
@@ -46,7 +49,7 @@ export const siteConfig: SiteConfig = {
   name: profile.name,
   description: "A collection of visual experiments and portfolio templates.",
   homeBanner: {
-    text: "entropic",
+    words: ["whoami?", "ex1l30nSt.", "Greeting"],
     defaultText: "entropic",
     defaultArt: `▓█████  ███▄    █ ▄▄▄█████▓ ██▀███   ▒█████   ██▓███   ██▓ ▄████▄
 ▓█   ▀  ██ ▀█   █ ▓  ██▒ ▓▒▓██ ▒ ██▒▒██▒  ██▒▓██░  ██▒▓██▒▒██▀ ▀█

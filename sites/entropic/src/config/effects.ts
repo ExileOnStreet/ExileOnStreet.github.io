@@ -32,9 +32,22 @@ export type HomeAsciiGlitchConfig = {
   lineShiftChance: number;
 };
 
+export type HomeBannerTypingConfig = {
+  enable: boolean;
+  typeMinMs: number;
+  typeMaxMs: number;
+  eraseMs: number;
+  /** How long a fully typed word stays; the glitch only fires then. */
+  holdMs: number;
+  /** How long the banner stays empty between words. */
+  emptyMs: number;
+  cursorBlinkMs: number;
+};
+
 export type EffectsConfig = {
   particles: ParticleConfig;
   homeAsciiGlitch: HomeAsciiGlitchConfig;
+  homeBannerTyping: HomeBannerTypingConfig;
 };
 
 export const effectsConfig: EffectsConfig = {
@@ -79,5 +92,14 @@ export const effectsConfig: EffectsConfig = {
     mutationRatioMin: 0.018,
     mutationRatioMax: 0.11,
     lineShiftChance: 0.52
+  },
+  homeBannerTyping: {
+    enable: true,
+    typeMinMs: 70,
+    typeMaxMs: 170,
+    eraseMs: 45,
+    holdMs: 4200,
+    emptyMs: 500,
+    cursorBlinkMs: 530
   }
 };

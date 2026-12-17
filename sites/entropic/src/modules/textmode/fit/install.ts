@@ -61,8 +61,9 @@ function fitTextmodeElements(): void {
 }
 
 function textForFit(element: HTMLElement): string {
+  // data-fit-text lets text that changes over time, such as the typing banner, be fitted at its widest.
   return [...element.querySelectorAll("pre")]
-    .map((pre) => pre.textContent ?? "")
+    .map((pre) => pre.dataset.fitText ?? pre.textContent ?? "")
     .join("\n")
     .trimEnd();
 }

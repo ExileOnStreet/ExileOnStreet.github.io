@@ -3,6 +3,7 @@ export { appearanceConfig } from "./appearance";
 export type {
   EffectsConfig,
   HomeAsciiGlitchConfig,
+  HomeBannerTypingConfig,
   ParticleConfig,
   ParticleContext,
   ParticleContextConfig

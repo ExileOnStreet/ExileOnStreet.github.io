@@ -30,7 +30,7 @@ export function initHomeAsciiGlitch(): void {
     return;
   }
 
-  const source = base.dataset.asciiText ?? base.textContent ?? "";
+  let source = base.dataset.asciiText ?? base.textContent ?? "";
 
   if (!source) {
     return;
@@ -94,11 +94,13 @@ export function initHomeAsciiGlitch(): void {
   };
 
   const trigger = () => {
-    if (burstActive) {
+    // The typing banner marks itself busy while a word is typed or erased, and rewrites data-ascii-text between words.
+    if (burstActive || hero.dataset.bannerTyping === "busy") {
       schedule();
       return;
     }
 
+    source = base.dataset.asciiText ?? source;
     window.clearTimeout(idleTimeoutId);
     idleTimeoutId = 0;
     burstActive = true;
