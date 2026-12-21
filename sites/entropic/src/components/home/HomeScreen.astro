@@ -1,7 +1,8 @@
 ---
 import PreBlock from "../textmode/PreBlock.astro";
 import { siteConfig, type HomeItem, type HomeSection } from "../../config";
-import { renderBanner } from "../../modules/textmode/banner/render";
+import { bannerFrame } from "../../modules/textmode/banner/frame";
+import { renderBannerArt } from "../../modules/textmode/banner/render";
 import type { Volume } from "../../modules/volumes/model";
 import { escapeHtml, externalLink, link, textHtml } from "../../modules/textmode/core/html";
 import { cellWidth, wrapWordsCells } from "../../modules/textmode/core/layout";
@@ -12,8 +13,16 @@ type Props = {
 };
 
 const volumes = Astro.props.volumes;
-const asciiText = renderBanner(siteConfig.homeBanner);
-const homeLineWidth = Math.max(...asciiText.split("\n").map(cellWidth));
+const bannerArt = renderBannerArt(siteConfig.homeBanner);
+const [firstWord] = bannerArt.words;
+const bannerTyping = bannerArt.words.length > 1;
+const asciiText = bannerFrame(bannerArt, firstWord, firstWord.cuts.length, false);
+const widestWord = bannerArt.words.reduce((widest, word) =>
+  (word.cuts.at(-1) ?? 0) > (widest.cuts.at(-1) ?? 0) ? word : widest
+);
+const bannerData = bannerTyping ? JSON.stringify(bannerArt) : undefined;
+const bannerFitText = bannerTyping ? bannerFrame(bannerArt, widestWord, widestWord.cuts.length, true) : undefined;
+const homeLineWidth = bannerArt.width;
 const homeLines = siteConfig.homeSections.flatMap((section) => renderHomeSection(section, volumes));
 const homeText = `${homeLines.join("\n")}\n`;
 const asciiHtml = textHtml(asciiText);
@@ -103,6 +112,8 @@ function renderLabel(item: HomeItem, label: string): string {
       id="home-ascii"
       class="textmode-pre home-pre ascii-pre"
       data-ascii-text={asciiAttr}
+      data-banner={bannerData}
+      data-fit-text={bannerFitText}
       set:html={asciiHtml}
     ></pre>
     <pre
@@ -115,11 +126,13 @@ function renderLabel(item: HomeItem, label: string): string {
 </section>
 
 <script>
+  import { initHomeBannerTyping } from "../../modules/textmode/banner/typing";
   import { initHomeAsciiGlitch } from "../../modules/textmode/glitch/home";
 
   window.addEventListener(
     "load",
     () => {
+      initHomeBannerTyping();
       window.setTimeout(initHomeAsciiGlitch, 1200);
     },
     { once: true, passive: true }

@@ -38,19 +38,25 @@ The main knobs are:
 Home Banner
 -----------
 
-The banner at the top of the home page is the word in `homeBanner.text`
+The banner at the top of the home page shows the words in `homeBanner.words`
 (`src/config/site.ts`), drawn at build time in the FIGlet font "Bloody" by
-`src/modules/textmode/banner/render.ts`.  Change the word and rebuild, or save
-it with `pnpm dev` running, to get a new banner in the same style.
+`src/modules/textmode/banner/render.ts`.  With more than one word, the page
+types each word out, holds it with a blinking cursor, erases it and types the
+next, in order; `src/modules/textmode/banner/typing.ts` does that in the
+browser, and `homeBannerTyping` in `src/config/effects.ts` sets the timing.  A
+single word stays still, and so does the first word for visitors who ask for
+reduced motion.  The glitch only fires while a whole word is showing.
 
 Bloody itself has only letters, `!` and `.`, and draws upper and lower case
 the same.  The digits and `- ? :` are drawn for this site in
 `src/modules/textmode/banner/glyphs.ts`; add a character there to support it.
-Anything else, such as `@` or CJK, makes the build print a warning and fall
-back to `homeBanner.defaultArt`, the hand-tuned "entropic" banner.  That art is
-also used when `text` is empty or equal to `homeBanner.defaultText`.
+A word with anything else, such as `@` or CJK, makes the build print a warning
+and is skipped.  A word equal to `homeBanner.defaultText` uses
+`homeBanner.defaultArt`, the hand-tuned "entropic" banner, which is also the
+banner when no word can be drawn.
 
-Long words make the banner wider.  Small screens scale it down to fit.
+The widest word sets the banner's width, so the page doesn't shift while
+typing.  Small screens scale it down to fit.
 
 
 Content
