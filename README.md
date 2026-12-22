@@ -25,6 +25,8 @@ live under their own subpath.
   in `sites/grunge/src/assets/images/me.jpg`.
 - `profile/now.json`: the "now" page ([Swissfolio](sites/swissfolio), imported as `@now`). See its
   README for the fields.
+- `profile/figlet-glyphs.ts`: hand-drawn digits and `- ? :` for FIGlet's Bloody font, shared by Entropic's
+  home banner and the [Token Template](sites/token-template) AA generator (imported as `@figlet-glyphs`).
 - `profile/astro-shared.mjs`: helpers every `astro.config.mjs` uses for `site`, `base` and the aliases.
 - `scripts/build-all.mjs`: installs and builds every site from `sites.json` into `site/`.
 - `.github/workflows/deploy-pages.yml`: runs the build and deploys on every push to `entrance`.

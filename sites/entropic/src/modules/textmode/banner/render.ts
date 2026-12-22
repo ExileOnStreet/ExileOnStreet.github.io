@@ -1,8 +1,8 @@
+import { extraGlyphs, withGlyphs } from "@figlet-glyphs";
 import figlet from "figlet";
 import bloody from "figlet/fonts/Bloody";
 import type { HomeBanner } from "../../../config";
 import type { BannerArt, BannerWordArt } from "./frame";
-import { extraGlyphs } from "./glyphs";
 
 const font = "Bloody";
 const [, , baseline] = bloody.split(/\r?\n/, 1)[0].split(" ").map(Number);
@@ -72,27 +72,6 @@ function layout(words: BannerWordArt[]): BannerArt {
       index + top < baseline ? cursorCell : " ".repeat(cellCount(cursorCell))
     )
   };
-}
-
-/** Writes `glyphs` over the matching printable-ASCII characters of a FIGlet font file. */
-function withGlyphs(fontData: string, glyphs: Record<string, string[]>): string {
-  const lines = fontData.split(/\r?\n/);
-  const [, height, , , , comments] = lines[0].split(" ").map(Number);
-
-  for (const [char, rows] of Object.entries(glyphs)) {
-    const code = char.charCodeAt(0);
-    const width = cellCount(rows[0]);
-    if (code < 32 || code > 126 || rows.length !== height || rows.some((row) => cellCount(row) !== width)) {
-      throw new Error(`Banner glyph ${JSON.stringify(char)} must be printable ASCII, ${height} rows of equal width.`);
-    }
-
-    const start = 1 + comments + (code - 32) * height;
-    rows.forEach((row, index) => {
-      lines[start + index] = `${row}${index === height - 1 ? "@@" : "@"}`;
-    });
-  }
-
-  return lines.join("\n");
 }
 
 function cellCount(row: string): number {
