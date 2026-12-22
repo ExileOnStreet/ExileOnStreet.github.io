@@ -10,17 +10,12 @@ interface Props {
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 
-const {
-  title = SITE_TITLE,
-  description = ABOUT_ME,
-  image = "/image.jpg",
-} = Astro.props;
-import HeroImage from "@/hero.png";
-import { ABOUT_ME, SITE_TITLE } from "@/consts";
+const { title = SITE_TITLE, description = SITE_DESCRIPTION, image } = Astro.props;
+import { SITE_DESCRIPTION, SITE_TITLE } from "@/consts";
 import { withBase } from "@/utils/withBase";
 import vcrFont from "@/assets/fonts/VCRosdNEUE.ttf?url";
 
-const imageURL = new URL(withBase(image), Astro.url);
+const imageURL = image ? new URL(withBase(image), Astro.url) : undefined;
 ---
 
 <!-- Global Metadata -->
@@ -52,14 +47,14 @@ const imageURL = new URL(withBase(image), Astro.url);
 <meta property="og:url" content={Astro.url} />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
-<meta property="og:image" content={imageURL} />
+{imageURL && <meta property="og:image" content={imageURL} />}
 
 <!-- Twitter -->
-<meta property="twitter:card" content="summary_large_image" />
+<meta property="twitter:card" content={imageURL ? "summary_large_image" : "summary"} />
 <meta property="twitter:url" content={Astro.url} />
 <meta property="twitter:title" content={title} />
 <meta property="twitter:description" content={description} />
-<meta property="twitter:image" content={imageURL} />
+{imageURL && <meta property="twitter:image" content={imageURL} />}
 
 <!-- View Transitions  -->
 <ClientRouter />

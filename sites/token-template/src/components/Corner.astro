@@ -1,0 +1,75 @@
+---
+import { getCollection } from "astro:content";
+import ArtCard from "@/components/ArtCard.astro";
+
+const pieces = (await getCollection("art", ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+const tags = [...new Set(pieces.flatMap((piece) => piece.data.tags))].sort();
+---
+
+{
+  pieces.length === 0 ? (
+    <p class="text-center opacity-80">Nothing here yet.</p>
+  ) : (
+    <div class="w-full max-w-6xl mx-auto grid gap-8">
+      {tags.length > 0 && (
+        <div class="flex flex-wrap gap-3 justify-center" role="group" aria-label="Filter by tag">
+          {["all", ...tags].map((tag) => (
+            <button
+              type="button"
+              data-aa-filter={tag}
+              aria-pressed={tag === "all" ? "true" : "false"}
+              class="leading-none pt-2 pb-1 px-5 rounded-2xl border-2 border-white select-none transition-all ease-in-out hover:bg-white/20 aria-pressed:bg-white aria-pressed:text-black"
+            >
+              {tag}
+            </button>
+          ))}
+        </div>
+      )}
+      <div class="w-full grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
+        {pieces.map((piece) => (
+          <ArtCard piece={piece} />
+        ))}
+      </div>
+    </div>
+  )
+}
+
+<script>
+  function initCorner(): void {
+    const filters = [...document.querySelectorAll<HTMLButtonElement>("[data-aa-filter]")];
+    const cards = [...document.querySelectorAll<HTMLElement>(".aa-card")];
+
+    for (const filter of filters) {
+      filter.addEventListener("click", () => {
+        const tag = filter.dataset.aaFilter ?? "all";
+        for (const other of filters) {
+          other.setAttribute("aria-pressed", String(other === filter));
+        }
+        for (const card of cards) {
+          const cardTags = (card.dataset.tags ?? "").split(" ");
+          card.classList.toggle("hidden", tag !== "all" && !cardTags.includes(tag));
+        }
+      });
+    }
+
+    for (const button of document.querySelectorAll<HTMLButtonElement>("[data-aa-copy]")) {
+      button.addEventListener("click", async () => {
+        const art = button.closest(".aa-card")?.querySelector("pre")?.textContent ?? "";
+        const label = button.textContent;
+        try {
+          await navigator.clipboard.writeText(art);
+          button.textContent = "copied";
+        } catch {
+          button.textContent = "copy blocked";
+        }
+        window.setTimeout(() => {
+          button.textContent = label;
+        }, 1500);
+      });
+    }
+  }
+
+  document.addEventListener("astro:page-load", initCorner);
+</script>

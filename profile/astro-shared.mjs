@@ -52,7 +52,8 @@ export const sharedVite = {
       "@profile": profilePath,
       "@about": aboutPath,
       "@now": nowPath,
-      "@sites": sitesPath
+      "@sites": sitesPath,
+      "@figlet-glyphs": join(repoRoot, "profile", "figlet-glyphs.ts")
     }
   },
   server: {

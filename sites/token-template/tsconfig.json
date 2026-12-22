@@ -9,7 +9,8 @@
     "paths": {
       "@/*": ["src/*"],
       "@profile": ["../../profile/profile.json"],
-      "@sites": ["../../sites.json"]
+      "@sites": ["../../sites.json"],
+      "@figlet-glyphs": ["../../profile/figlet-glyphs.ts"]
     }
   }
 }

@@ -1,0 +1,60 @@
+---
+import type { CollectionEntry } from "astro:content";
+import Date from "@/components/Date.astro";
+import { withBase } from "@/utils/withBase";
+
+type Props = {
+  piece: CollectionEntry<"art">;
+};
+
+const { piece } = Astro.props;
+const { title, date, tags, credit, text, style } = piece.data;
+const art = (piece.body ?? "").replace(/^(\s*\n)+/, "").trimEnd();
+const file = `art/${piece.id}.txt`;
+const remix = text && style ? withBase(`/?${new URLSearchParams({ text, style })}`) : undefined;
+---
+
+<article
+  id={piece.id}
+  data-tags={tags.join(" ")}
+  class="aa-card w-full flex flex-col border-2 border-white rounded-lg overflow-hidden"
+>
+  <div class="flex items-center justify-between gap-4 px-4 py-2 bg-white/95 text-black">
+    <div class="flex space-x-2" aria-hidden="true">
+      <div class="w-3 h-3 rounded-full bg-black"></div>
+      <div class="w-3 h-3 rounded-full bg-black"></div>
+      <div class="w-3 h-3 rounded-full bg-black"></div>
+    </div>
+    <span class="text-sm leading-none pt-1 truncate">{file}</span>
+  </div>
+
+  <div class="p-6 flex flex-col gap-4 grow tracking-wider">
+    <h3 class="text-xl font-medium">{title}</h3>
+    <p class="text-sm text-white/70">❯ cat {file}</p>
+    <pre class="aa-art overflow-x-auto pb-2 text-[11px] md:text-xs" role="img" aria-label={`Text art: ${title}`}>{art}</pre>
+    {
+      tags.length > 0 && (
+        <p class="flex flex-wrap gap-2 text-sm">
+          {tags.map((tag) => (
+            <span>[{tag}]</span>
+          ))}
+        </p>
+      )
+    }
+    <p class="text-sm text-white/80">
+      [<Date date={date} />]{credit && <span> · {credit}</span>}
+    </p>
+    <div class="flex gap-6 mt-auto">
+      <button type="button" data-aa-copy class="underline underline-offset-4 hover:underline-offset-8 transition-all">
+        copy
+      </button>
+      {
+        remix && (
+          <a href={remix} class="underline underline-offset-4 hover:underline-offset-8 transition-all">
+            remix →
+          </a>
+        )
+      }
+    </div>
+  </div>
+</article>

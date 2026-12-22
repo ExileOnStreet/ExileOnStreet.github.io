@@ -48,8 +48,9 @@ single word stays still, and so does the first word for visitors who ask for
 reduced motion.  The glitch only fires while a whole word is showing.
 
 Bloody itself has only letters, `!` and `.`, and draws upper and lower case
-the same.  The digits and `- ? :` are drawn for this site in
-`src/modules/textmode/banner/glyphs.ts`; add a character there to support it.
+the same.  The digits and `- ? :` are drawn for this repo in
+`profile/figlet-glyphs.ts` at the repo root, which Token Template's generator
+shares; add a character there to support it.
 A word with anything else, such as `@` or CJK, makes the build print a warning
 and is skipped.  A word equal to `homeBanner.defaultText` uses
 `homeBanner.defaultArt`, the hand-tuned "entropic" banner, which is also the

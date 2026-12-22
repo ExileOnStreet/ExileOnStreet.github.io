@@ -4,6 +4,12 @@
   font-style: normal;
   font-display: swap;
 }
+@font-face {
+  font-family: "Gohu";
+  src: url("../assets/fonts/gohu-subset.woff") format("woff");
+  font-style: normal;
+  font-display: swap;
+}
 body {
   font-family: "VCR", monospace !important;
 }
@@ -12,6 +18,16 @@ pre,
 code {
   font-family: "VCR", monospace !important;
   font-weight: 100;
+}
+
+/* VCR has no block or box-drawing characters, so text art needs Gohu; letter spacing would break columns. */
+pre.aa-art {
+  font-family: "Gohu", monospace !important;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0;
+  white-space: pre;
+  margin: 0;
 }
 
 ::selection {
